@@ -11,6 +11,10 @@
   .cover h1 { font-size: 104px; }
   .question { border-left: 4px solid var(--accent); padding-left: 32px; font-size: var(--d-lead); line-height: 1.35; color: var(--text); }
   .pain .v { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .problem-cards .card { padding: 26px 32px; }
+  .problem-cards .n { width: 44px; height: 44px; margin-bottom: 14px; font-size: 22px; }
+  .problem-cards h3 { font-size: 32px; margin-bottom: 10px; }
+  .problem-cards p { font-size: 23px; }
   .vs-row td.us-col, .vs-row th.us-col { background: var(--accent-soft); }
   table.cmp td.us-col { color: var(--text); }
   table.cmp td .yes { color: var(--success); font-weight: 600; }
@@ -45,8 +49,8 @@
   <!-- 2. Проблема -->
   <section class="slide">
     <div class="kicker">Проблема</div>
-    <h2 style="max-width:1600px">Аудит соответствия занимает месяцы и&nbsp;устаревает к&nbsp;моменту сдачи</h2>
-    <div class="cols-3 mt-m">
+    <h2 style="max-width:1600px; font-size:52px">Аудит соответствия занимает месяцы и&nbsp;устаревает к&nbsp;моменту сдачи</h2>
+    <div class="cols-3 mt-s problem-cards">
       <div class="card">
         <div class="n">1</div>
         <h3>Инфраструктурный разрыв</h3>
@@ -64,7 +68,17 @@
       </div>
     </div>
     <div class="grow"></div>
-    <p style="max-width:1650px; color:var(--text-muted)">Для субъектов КИИ и операторов ГИС проверка соответствия <b>обязательна, регулярна и&nbsp;проверяется регулятором по фактам</b>. Данные инфраструктуры при этом нельзя выпускать за периметр — облачные сервисы исключены.</p>
+    <p style="font-size:26px; color:var(--text-muted); margin-bottom:16px">Регулятор проверяет по фактам — и находит нарушения:</p>
+    <div class="stats compact">
+      <div class="stat"><div class="v bad">64%<span class="y">2025</span></div><div class="l">проверенных значимых объектов КИИ ниже минимального базового уровня защиты</div></div>
+      <div class="stat"><div class="v warn">80%<span class="y">2025</span></div><div class="l">нарушений — типовые, то есть проверяемые автоматически</div></div>
+      <div class="stat"><div class="v">400+<span class="y">2025</span></div><div class="l">административных дел за нарушения при категорировании</div></div>
+      <div class="stat"><div class="v accent">×2<span class="y">2025</span></div><div class="l">рост числа проверок, запланированный ФСТЭК к уровню 2024 года</div></div>
+    </div>
+    <p class="src mt-s">ФСТЭК России на «Инфофоруме-2025» и «Инфофоруме-2026», в пересказе
+      <a href="https://www.rbc.ru/rbcfreenews/6979d82a9a79471784d0ad03">РБК</a>,
+      <a href="https://www.cnews.ru/news/top/2026-01-29_fstek_otsenila_bezopasnost">CNews</a>,
+      <a href="https://alfa-doc.ru/blog/384">АльфаДок</a>. Среди причин ФСТЭК называет отсутствие полного учёта ИТ-активов.</p>
     <div class="slide-foot"><span class="brand">grAIce</span><span>Проблема</span><span class="num"></span></div>
   </section>
 

@@ -197,6 +197,14 @@ ul.clean.small li::before { width: 12px; height: 12px; }
 }
 .todo-block p, .todo-block li { color: var(--warning); }
 
+/* Source line under regulator figures: short labels, full links in README */
+.src { font-size: 18px; line-height: 1.45; color: var(--text-muted); }
+.src a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.stats.compact .stat { padding: 26px 32px; }
+.stats.compact .stat .v { font-size: 60px; }
+.stats.compact .stat .l { font-size: 22px; min-height: 2.8em; margin-top: 12px; }
+.stat .y { font-family: var(--font-mono); font-size: 18px; color: var(--text-muted); margin-left: 8px; font-weight: 400; letter-spacing: 0; }
+
 /* Table */
 table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; }
 table.cmp th, table.cmp td {
