@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>grAIce — инвестиционная презентация · Вариант A (5 слайдов)</title>
+<title>grAIce — инвестиционная презентация · Вариант A (6 слайдов)</title>
 <link rel="stylesheet" href="assets/deck.css">
 <style>
   .cover-grid { display: grid; grid-template-columns: 820px 1fr; gap: 72px; height: 100%; align-items: center; }
@@ -15,6 +15,20 @@
   .problem-cards .n { width: 44px; height: 44px; margin-bottom: 14px; font-size: 22px; }
   .problem-cards h3 { font-size: 32px; margin-bottom: 10px; }
   .problem-cards p { font-size: 23px; }
+  .liab { display: grid; grid-template-columns: 640px 1fr; gap: 32px; }
+  .liab .card { padding: 22px 28px; }
+  .liab .big { font-size: 64px; font-weight: 600; line-height: 1; margin: 14px 0 10px; letter-spacing: -0.02em; }
+  .liab p { font-size: 21px; line-height: 1.4; }
+  .liab p.note { margin-top: 12px; font-size: 19px; color: var(--text-muted); border-left: 3px solid var(--border-strong); padding-left: 14px; }
+  .liab-stats .stat { padding: 18px 28px; }
+  .liab-stats .stat .v { font-size: 48px; }
+  .liab-stats .stat .l { font-size: 20px; min-height: 0; margin-top: 8px; }
+  .liab-crim { border-color: var(--danger) !important; }
+  table.cmp.fines { margin-top: 12px; }
+  table.cmp.fines th, table.cmp.fines td { padding: 10px 14px; font-size: 20px; }
+  table.cmp.fines th { font-size: 17px; }
+  table.cmp.fines td:not(:first-child) { white-space: nowrap; font-family: var(--font-sans); }
+  .new { display: inline-block; margin-top: 6px; font-size: 16px; color: var(--warning); border: 1px dashed var(--warning); border-radius: 999px; padding: 0 10px; font-weight: 500; }
   .vs-row td.us-col, .vs-row th.us-col { background: var(--accent-soft); }
   table.cmp td.us-col { color: var(--text); }
   table.cmp td .yes { color: var(--success); font-weight: 600; }
@@ -80,6 +94,42 @@
       <a href="https://www.cnews.ru/news/top/2026-01-29_fstek_otsenila_bezopasnost">CNews</a>,
       <a href="https://alfa-doc.ru/blog/384">АльфаДок</a>. Среди причин ФСТЭК называет отсутствие полного учёта ИТ-активов.</p>
     <div class="slide-foot"><span class="brand">grAIce</span><span>Проблема</span><span class="num"></span></div>
+  </section>
+
+  <!-- 2a. Почему сейчас: ответственность -->
+  <section class="slide">
+    <div class="kicker">Почему сейчас</div>
+    <h2 style="font-size:52px">Ответственность стала личной: до&nbsp;6&nbsp;лет и&nbsp;до&nbsp;500&nbsp;тыс.&nbsp;₽</h2>
+    <div class="liab mt-s">
+      <div class="card liab-crim">
+        <span class="tag bad">Уголовная · ст. 274.1 УК РФ</span>
+        <div class="big bad">до 6 лет</div>
+        <p><b>ч. 3</b> — нарушение правил эксплуатации средств КИИ или доступа к ним, если оно привело к уничтожению, блокированию, изменению или копированию информации. Хакер не нужен.</p>
+        <p class="note">76-ФЗ от 09.04.2026: вместо размытого «вреда КИИ» — четыре конкретных последствия</p>
+      </div>
+      <div class="card">
+        <span class="tag warn">Административная · КоАП</span>
+        <table class="cmp fines">
+          <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
+          <thead><tr><th>Нарушение</th><th>Организация</th><th>Должностное лицо</th></tr></thead>
+          <tbody>
+            <tr><td>Правила эксплуатации объектов КИИ <span class="new">новое</span></td><td>100–500 тыс. ₽</td><td>10–50 тыс. ₽</td></tr>
+            <tr><td>Защита значимых объектов</td><td>50–100 тыс. ₽</td><td>10–50 тыс. ₽</td></tr>
+            <tr><td>Информирование об инцидентах</td><td>100–500 тыс. ₽</td><td>10–50 тыс. ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="stats compact liab-stats mt-s">
+      <div class="stat"><div class="v bad">289<span class="y">2018–2025</span></div><div class="l">приговоров по ст. 274.1; пик — 72 в 2024 году</div></div>
+      <div class="stat"><div class="v warn">50%<span class="y">2018–2025</span></div><div class="l">дел — против собственных сотрудников субъектов КИИ</div></div>
+      <div class="stat"><div class="v">400+<span class="y">2025</span></div><div class="l">административных дел по категорированию</div></div>
+      <div class="stat"><div class="v accent">Доказать</div><div class="l">что меры выполнялись — статусы с доказательствами</div></div>
+    </div>
+    <p class="src mt-s">УК РФ ст. 274.1; 76-ФЗ и 77-ФЗ от 09.04.2026 (в силу 20.04.2026), КоАП ст. 13.12.1 и новая 13.12.2 — по
+      <a href="https://cloud.vk.ru/blog/otvetstvennost-za-kii-bez-vzloma/">VK Cloud</a> и <a href="https://www.garant.ru/news/2052158/">Гаранту</a>; приговоры — исследование
+      <a href="https://rtmtech.ru/news/issledovanie-ugroz-inside/">RTM Group</a>; дела 2025 — <a href="https://www.rbc.ru/rbcfreenews/6979d82a9a79471784d0ad03">РБК</a>. Номера статей КоАП и суммы сверить с текстом законов.</p>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Почему сейчас</span><span class="num"></span></div>
   </section>
 
   <!-- 3. Решение -->
