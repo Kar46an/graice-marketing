@@ -15,6 +15,7 @@ Ctrl+P → «Сохранить как PDF» (одна страница на с�
 - Содержание: `docs/product-overview.ru.md`, `docs/constitution.ru.md`, `docs/design-reference.md`.
 - Стиль: `assets/tokens.css` и шрифты IBM Plex — копия `design/prototype/assets/` (тёмная тема — основная для показов).
   Общие стили слайдов — `assets/deck.css`, движок — `assets/deck.js`.
+- Графики обзора: `images/overview-charts.png` (скриншот из прототипа, добавлен вручную).
 - Экраны: `shots/*-dark.png` сняты с прототипа http://localhost:8080 (1440×900, ×2, тёмная тема,
   без плавающей панели прототипа).
 

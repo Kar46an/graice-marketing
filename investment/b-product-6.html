@@ -20,7 +20,8 @@
   .fact .l { font-size: var(--d-small); color: var(--text-muted); margin-top: 8px; line-height: 1.4; }
   .stack { position: relative; }
   .stack .shot.back { position: absolute; width: 78%; height: 520px; right: 0; top: 0; opacity: .9; }
-  .stack .shot.front { position: absolute; width: 78%; height: 560px; left: 0; top: 300px; }
+  .screen-slide .pic .shot.front { position: absolute; width: 82%; height: auto; left: 0; top: 300px; }
+  .stack .shot.front img { height: auto; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -48,16 +49,16 @@
       <div class="txt">
         <div class="role">Для <b>CISO / CTO</b></div>
         <h2>Уровень соответствия — и&nbsp;план, как его поднять</h2>
-        <p class="small muted">Первый экран — не таблица, а ответ: текущий уровень, критичные нарушения и действия, отсортированные по ожидаемому эффекту в процентных пунктах.</p>
+        <p class="small muted">Первый экран — не таблица, а ответ: уровень соответствия и его динамика к цели, статусы требований, положение каждого объекта и где сосредоточены нарушения.</p>
         <ul class="clean small">
-          <li>67% → ≈75% одним списком действий</li>
+          <li>Уровень за 90 дней: 55% → 67% при цели 80%</li>
           <li>Дорожная карта по подразделениям и неделям</li>
           <li>Задача закрывается только после перепроверки по новым данным</li>
         </ul>
       </div>
       <div class="pic stack">
         <div class="shot back"><img src="shots/roadmap-dark.png" alt="Дорожная карта"></div>
-        <div class="shot front"><img src="shots/index-dark.png" alt="Обзор соответствия"></div>
+        <div class="shot front"><img src="images/overview-charts.png" alt="Графики обзора соответствия"></div>
       </div>
     </div>
     <div class="slide-foot"><span class="brand">grAIce</span><span>Экраны прототипа</span><span class="num"></span></div>
@@ -133,7 +134,7 @@
           <li><b>MVP — декабрь 2026</b>, далее релиз каждый квартал</li>
         </ul>
         <div class="todo-block" style="padding:24px 32px">
-          <p class="small">Запрос: деньги на команду, целевые ПАК и запись в реестре ПО; от интегратора — полигон и первые пилоты у его клиентов. Суммы и доля — <b style="color:var(--warning)">уточнить</b></p>
+          <p class="small">Запрос: команда — 4 млн ₽/мес, ПАК, реестр ПО; от интегратора — полигон и первый пилот (апрель 2027). Доли 51% / 49%, итог — <b style="color:var(--warning)">уточнить</b></p>
         </div>
       </div>
       <div style="width:820px">

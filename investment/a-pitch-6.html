@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="assets/deck.css">
 <style>
   .cover-grid { display: grid; grid-template-columns: 820px 1fr; gap: 72px; height: 100%; align-items: center; }
-  .cover-shot { height: 760px; margin-right: calc(-1 * var(--d-pad) - 40px); }
+  .cover-shot { margin-right: 0; }
+  .cover-shot img { height: auto; object-fit: contain; }
   .cover h1 { font-size: 104px; }
   .question { border-left: 4px solid var(--accent); padding-left: 32px; font-size: var(--d-lead); line-height: 1.35; color: var(--text); }
   .pain .v { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
@@ -62,7 +63,7 @@
           <span class="tag plain">Персональные данные</span><span class="tag plain">PCI DSS</span>
         </div>
       </div>
-      <div class="shot cover-shot"><img src="shots/index-dark.png" alt="Обзор соответствия"></div>
+      <div class="shot cover-shot"><img src="images/overview-charts.png" alt="Графики обзора соответствия"></div>
     </div>
     <div class="slide-foot"><span class="brand">grAIce</span><span class="num"></span></div>
   </section>
@@ -198,11 +199,11 @@
       <div class="card">
         <span class="tag accent">Деньги</span>
         <ul class="clean small">
-          <li>Зарплата 4 разработчиков и эксперта по нормативке ФСТЭК на <span class="todo">N мес.</span></li>
+          <li>Команда из 4 человек: 1 млн ₽ в месяц на сотрудника — <b>4 млн ₽/мес</b>, до первого пилота — 20 млн ₽</li>
           <li>2–3 целевых ПАК для пилотов: NVIDIA, AMD или Intel, 128 ГБ</li>
           <li>Юрлицо, права и товарный знак, запись в реестре российского ПО — без неё субъект КИИ не купит</li>
         </ul>
-        <p class="sum">Сумма: <span class="todo">уточнить</span></p>
+        <p class="sum">Итого с ПАК и реестром: <span class="todo">уточнить</span></p>
       </div>
       <div class="card">
         <span class="tag ok">Вклад интегратора</span>
@@ -216,17 +217,17 @@
       <div class="card">
         <span class="tag warn">Что получает партнёр</span>
         <ul class="clean small">
-          <li>Долю в компании <span class="todo">уточнить</span></li>
+          <li>Долю в компании: <b>51% / 49%</b></li>
           <li>Новую линию для своих клиентов из КИИ: продукт плюс услуги внедрения и категорирования</li>
           <li>Маржу на поставке ПАК и сопровождении</li>
-          <li>Приоритетный партнёрский статус <span class="todo">условия</span></li>
+          <li>Приоритетный партнёрский статус; остальные условия обсуждаются</li>
         </ul>
       </div>
     </div>
     <div class="timeline mt-m">
       <div class="step now"><div class="dot"></div><div class="when">Транш 1 · декабрь 2026</div><div class="what">MVP, полигон развёрнут, качество ИИ измерено на целевом ПАК</div></div>
-      <div class="step"><div class="dot"></div><div class="when">Транш 2</div><div class="what">3 пилота у клиентов интегратора, запись в реестре ПО</div></div>
-      <div class="step"><div class="dot"></div><div class="when">Транш 3</div><div class="what">Первый платный контракт</div></div>
+      <div class="step"><div class="dot"></div><div class="when">Транш 2 · апрель 2027</div><div class="what">Первый пилот у клиента интегратора</div></div>
+      <div class="step"><div class="dot"></div><div class="when">Транш 3</div><div class="what">Запись в реестре ПО и первый платный контракт</div></div>
     </div>
     <div class="slide-foot"><span class="brand">grAIce</span><span>Модель и запрос</span><span class="num"></span></div>
   </section>
