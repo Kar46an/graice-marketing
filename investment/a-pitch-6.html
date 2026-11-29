@@ -29,6 +29,13 @@
   table.cmp.fines th { font-size: 17px; }
   table.cmp.fines td:not(:first-child) { white-space: nowrap; font-family: var(--font-sans); }
   .new { display: inline-block; margin-top: 6px; font-size: 16px; color: var(--warning); border: 1px dashed var(--warning); border-radius: 999px; padding: 0 10px; font-weight: 500; }
+  .ask { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .ask .card { padding: 26px 30px; }
+  .ask .tag { margin-bottom: 18px; }
+  .ask ul.clean { gap: 12px; }
+  .ask ul.clean li { font-size: 22px; line-height: 1.4; padding-left: 30px; }
+  .ask ul.clean li::before { width: 10px; height: 10px; top: 0.55em; }
+  .ask .sum { margin-top: 18px; font-size: 22px; color: var(--text-muted); }
   .vs-row td.us-col, .vs-row th.us-col { background: var(--accent-soft); }
   table.cmp td.us-col { color: var(--text); }
   table.cmp td .yes { color: var(--success); font-weight: 600; }
@@ -184,28 +191,42 @@
 
   <!-- 5. Модель и запрос -->
   <section class="slide">
-    <div class="kicker">Бизнес-модель и следующий шаг</div>
-    <h2>Лицензия = наборы стандартов × количество хостов</h2>
-    <div class="cols-2 mt-m">
-      <div class="col" style="gap:32px">
+    <div class="kicker">Модель и запрос</div>
+    <h2 style="font-size:54px">Нужны деньги на команду — и&nbsp;выход интегратора к&nbsp;клиентам</h2>
+    <p class="muted mt-s" style="font-size:24px">Модель: ПАК в контуре заказчика, лицензия = наборы стандартов × хосты, возможна бессрочная. Пилот — сразу на целевом ПАК.</p>
+    <div class="ask mt-m">
+      <div class="card">
+        <span class="tag accent">Деньги</span>
         <ul class="clean small">
-          <li><b>Поставка — ПАК</b> в контуре заказчика: один сервер на 10–10&nbsp;000 хостов</li>
-          <li><b>Наборы стандартов</b> — отдельная ценность: заказчик расширяет покрытие, докупая наборы без обновления продукта</li>
-          <li>Возможна <b>бессрочная лицензия</b>; условия — по контракту</li>
-          <li><b>Пилот на целевом ПАК</b> в контуре заказчика: данные из уже установленных средств, первая оценка за дни</li>
+          <li>Зарплата 4 разработчиков и эксперта по нормативке ФСТЭК на <span class="todo">N мес.</span></li>
+          <li>2–3 целевых ПАК для пилотов: NVIDIA, AMD или Intel, 128 ГБ</li>
+          <li>Юрлицо, права и товарный знак, запись в реестре российского ПО — без неё субъект КИИ не купит</li>
         </ul>
-        <div class="timeline mt-s">
-          <div class="step done"><div class="dot"></div><div class="when">ноябрь 2026</div><div class="what">Прототип интерфейса согласован, основа продукта готова</div></div>
-          <div class="step now"><div class="dot"></div><div class="when">декабрь 2026</div><div class="what">MVP: наборы КИИ и ГИС</div></div>
-          <div class="step"><div class="dot"></div><div class="when">2027</div><div class="what">Релиз каждый квартал; ПДн, PCI DSS</div></div>
-        </div>
+        <p class="sum">Сумма: <span class="todo">уточнить</span></p>
       </div>
-      <div class="todo-block col" style="gap:20px; align-self:start">
-        <h3 style="color:var(--warning)">Запрос к инвестору</h3>
-        <p class="small">Сумма раунда, доля и срок — <b style="color:var(--warning)">уточнить</b></p>
-        <p class="small">Использование средств: редакционный контент наборов, качество ИИ, первые пилоты — <b style="color:var(--warning)">распределение уточнить</b></p>
-        <p class="small">Объём рынка (субъекты КИИ, операторы ГИС) и цена лицензии — <b style="color:var(--warning)">уточнить</b></p>
+      <div class="card">
+        <span class="tag ok">Вклад интегратора</span>
+        <ul class="clean small">
+          <li>Полигон — копия типичного субъекта КИИ: SIEM, KSC, NGFW, сканеры, XDR/EDR, AD, сегмент АСУ ТП</li>
+          <li>Лицензии вендоров и реальные выгрузки для проверки импорта</li>
+          <li>Лояльные клиенты для первых пилотов</li>
+          <li>Пресейл и отраслевые площадки</li>
+        </ul>
       </div>
+      <div class="card">
+        <span class="tag warn">Что получает партнёр</span>
+        <ul class="clean small">
+          <li>Долю в компании <span class="todo">уточнить</span></li>
+          <li>Новую линию для своих клиентов из КИИ: продукт плюс услуги внедрения и категорирования</li>
+          <li>Маржу на поставке ПАК и сопровождении</li>
+          <li>Приоритетный партнёрский статус <span class="todo">условия</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline mt-m">
+      <div class="step now"><div class="dot"></div><div class="when">Транш 1 · декабрь 2026</div><div class="what">MVP, полигон развёрнут, качество ИИ измерено на целевом ПАК</div></div>
+      <div class="step"><div class="dot"></div><div class="when">Транш 2</div><div class="what">3 пилота у клиентов интегратора, запись в реестре ПО</div></div>
+      <div class="step"><div class="dot"></div><div class="when">Транш 3</div><div class="what">Первый платный контракт</div></div>
     </div>
     <div class="slide-foot"><span class="brand">grAIce</span><span>Модель и запрос</span><span class="num"></span></div>
   </section>
