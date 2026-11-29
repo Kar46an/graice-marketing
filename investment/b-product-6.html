@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grAIce — инвестиционная презентация · Вариант B (6 слайдов, продукт в действии)</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+  /* Screen-led layout: text column left, large screenshot bleeding off the right edge */
+  .screen-slide { display: grid; grid-template-columns: 600px 1fr; gap: 72px; height: 100%; }
+  .screen-slide .txt { display: flex; flex-direction: column; gap: 32px; padding-top: 8px; }
+  .screen-slide .pic { position: relative; margin-right: calc(-1 * var(--d-pad) - 60px); }
+  .screen-slide .pic .shot { height: 840px; }
+  .role { font-size: var(--d-label); color: var(--text-muted); letter-spacing: .04em; }
+  .role b { color: var(--accent); font-weight: 500; }
+  .big-q { font-size: 76px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; max-width: 1500px; }
+  .big-q .hl { color: var(--accent); }
+  .fact { border-left: 4px solid var(--accent); padding-left: 28px; }
+  .fact .v { font-size: 56px; font-weight: 600; line-height: 1.05; }
+  .fact .l { font-size: var(--d-small); color: var(--text-muted); margin-top: 8px; line-height: 1.4; }
+  .stack { position: relative; }
+  .stack .shot.back { position: absolute; width: 78%; height: 520px; right: 0; top: 0; opacity: .9; }
+  .stack .shot.front { position: absolute; width: 78%; height: 560px; left: 0; top: 300px; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1. Вопрос -->
+  <section class="slide">
+    <div class="kicker"><span class="brandmark" style="text-transform:none; letter-spacing:0; font-size:28px; color:var(--text)">gr<span class="ai">AI</span>ce</span> &nbsp;·&nbsp; непрерывная проверка соответствия</div>
+    <div class="grow" style="display:flex; flex-direction:column; justify-content:center; gap:36px; padding-bottom:40px">
+      <div class="big-q">Что сейчас <span class="hl">нарушает требования</span> — в&nbsp;инфраструктуре и&nbsp;в&nbsp;документах — и&nbsp;чем это грозит?</div>
+      <p class="lead" style="max-width:1500px; font-size:34px">Сегодня на этот вопрос субъект КИИ или оператор ГИС отвечает месяцами — с консультантами, анкетами и таблицами. grAIce отвечает на него каждый день, по фактам, не выпуская данные за периметр.</p>
+    </div>
+    <div class="cols-4">
+      <div class="fact"><div class="v">3</div><div class="l">канала проверки: факты, документы, оценка специалиста</div></div>
+      <div class="fact"><div class="v">0</div><div class="l">новых сканеров в контуре — работаем на уже купленных средствах</div></div>
+      <div class="fact"><div class="v">0</div><div class="l">байт наружу: локальная ИИ-модель, изолированная сеть</div></div>
+      <div class="fact"><div class="v">10–10&nbsp;000</div><div class="l">хостов на одном сервере без смены архитектуры</div></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Инвестиционная презентация · 2026</span><span class="num"></span></div>
+  </section>
+
+  <!-- 2. CISO -->
+  <section class="slide">
+    <div class="screen-slide">
+      <div class="txt">
+        <div class="role">Для <b>CISO / CTO</b></div>
+        <h2>Уровень соответствия — и&nbsp;план, как его поднять</h2>
+        <p class="small muted">Первый экран — не таблица, а ответ: текущий уровень, критичные нарушения и действия, отсортированные по ожидаемому эффекту в процентных пунктах.</p>
+        <ul class="clean small">
+          <li>67% → ≈75% одним списком действий</li>
+          <li>Дорожная карта по подразделениям и неделям</li>
+          <li>Задача закрывается только после перепроверки по новым данным</li>
+        </ul>
+      </div>
+      <div class="pic stack">
+        <div class="shot back"><img src="shots/roadmap-dark.png" alt="Дорожная карта"></div>
+        <div class="shot front"><img src="shots/index-dark.png" alt="Обзор соответствия"></div>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Экраны прототипа</span><span class="num"></span></div>
+  </section>
+
+  <!-- 3. Аудитор -->
+  <section class="slide">
+    <div class="screen-slide">
+      <div class="txt">
+        <div class="role">Для <b>аудитора</b></div>
+        <h2>Каждый статус объясним в&nbsp;один клик</h2>
+        <p class="small muted">Текст требования с выделенными фрагментами и связанные доказательства: факт из сканера, цитата из политики, заключение специалиста — с источником, временем и сроком актуальности.</p>
+        <div class="row" style="gap:12px; flex-wrap:wrap">
+          <span class="tag ok">Соответствует</span><span class="tag warn">Частично</span><span class="tag bad">Не соответствует</span>
+          <span class="tag stale">Данные устарели</span><span class="tag">Нет данных</span>
+        </div>
+        <p class="small muted">Неизменяемый журнал аудита с проверкой целостности — проверяемость самого продукта.</p>
+      </div>
+      <div class="pic"><div class="shot"><img src="shots/requirement-dark.png" alt="Карточка требования"></div></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Экраны прототипа</span><span class="num"></span></div>
+  </section>
+
+  <!-- 4. AI-Check -->
+  <section class="slide">
+    <div class="screen-slide">
+      <div class="txt">
+        <div class="role">Для <b>специалиста по ИБ</b></div>
+        <h2>ИИ читает политики. Решает человек</h2>
+        <p class="small muted">Локальная модель сопоставляет документ с требованием по элементам, цитирует разделы и объясняет вердикт: что есть, что противоречит, что не описано.</p>
+        <ul class="clean small">
+          <li>Предлагает правки текста в режиме исправлений</li>
+          <li>Статус меняется только после решения человека</li>
+          <li>Качество модели измеряется на эталонном наборе</li>
+        </ul>
+      </div>
+      <div class="pic"><div class="shot"><img src="shots/proposal-gap-dark.png" alt="Предложение ИИ"></div></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Экраны прототипа</span><span class="num"></span></div>
+  </section>
+
+  <!-- 5. Инфраструктура -->
+  <section class="slide">
+    <div class="screen-slide">
+      <div class="txt">
+        <div class="role">Для <b>ИТ-администратора</b></div>
+        <h2>Факты — из средств, которые уже куплены</h2>
+        <p class="small muted">Выгрузки сканеров, XDR/EDR и KSC сводятся в единый перечень активов. Дубликаты объединяются, противоречия источников показываются, а не прячутся.</p>
+        <ul class="clean small">
+          <li>Карта сегментов и связей</li>
+          <li>Уязвимости по БДУ ФСТЭК и CVE</li>
+          <li>Цепочки атак: от слабости к последствиям для бизнеса</li>
+        </ul>
+      </div>
+      <div class="pic"><div class="shot"><img src="shots/network-map-dark.png" alt="Карта сети"></div></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Экраны прототипа</span><span class="num"></span></div>
+  </section>
+
+  <!-- 6. Бизнес -->
+  <section class="slide">
+    <div class="kicker">Бизнес</div>
+    <h2>Продаём лицензии на наборы стандартов и хосты</h2>
+    <div class="row mt-m grow" style="gap:64px; min-height:0">
+      <div class="col" style="flex:1; gap:28px">
+        <div class="stats">
+          <div class="stat"><div class="v accent" style="font-size:48px">ПАК</div><div class="l">поставка в контур заказчика</div></div>
+          <div class="stat"><div class="v" style="font-size:48px">наборы × хосты</div><div class="l">формула лицензии; возможна бессрочная</div></div>
+        </div>
+        <ul class="clean small">
+          <li><b>Расширение без релиза:</b> новый набор (КИИ, ГИС, ПДн, PCI DSS) подключается файлом и лицензией</li>
+          <li><b>Первые сегменты:</b> субъекты КИИ и операторы ГИС — проверка для них обязательна</li>
+          <li><b>MVP — декабрь 2026</b>, далее релиз каждый квартал</li>
+        </ul>
+        <div class="todo-block" style="padding:24px 32px">
+          <p class="small">Запрос: сумма, доля, использование средств, объём рынка, цена — <b style="color:var(--warning)">уточнить</b></p>
+        </div>
+      </div>
+      <div style="width:820px">
+        <div class="shot" style="height:560px"><img src="shots/packs-dark.png" alt="Наборы стандартов"></div>
+        <div class="shot-cap">Наборы стандартов: подписанная нормативная база, лицензия проверяется без интернета</div>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Модель и запрос</span><span class="num"></span></div>
+  </section>
+
+</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

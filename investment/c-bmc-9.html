@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grAIce — бизнес-модель (Business Model Canvas, 9 слайдов)</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+  .hyp { font-size: 18px; padding: 2px 12px; border-radius: 999px; border: 1px dashed var(--warning); color: var(--warning); margin-left: 12px; vertical-align: middle; font-weight: 500; white-space: nowrap; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .funnel .st { padding: 28px 32px; background: var(--bg-elevated); border: 1px solid var(--border); position: relative; }
+  .funnel .st:first-child { border-radius: 16px 0 0 16px; }
+  .funnel .st:last-child { border-radius: 0 16px 16px 0; }
+  .funnel .st + .st { border-left: 0; }
+  .funnel .st .k { font-family: var(--font-mono); font-size: var(--d-label); color: var(--accent); margin-bottom: 16px; }
+  .funnel .st h3 { font-size: 34px; margin-bottom: 12px; }
+  .funnel .st p { font-size: var(--d-small); color: var(--text-muted); line-height: 1.45; }
+  .rev-formula { display: flex; align-items: center; gap: 28px; font-size: 48px; font-weight: 600; }
+  .rev-formula .op { color: var(--text-muted); font-weight: 400; }
+  .rev-formula .box { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 20px 36px; }
+  .rev-formula .box small { display: block; font-size: var(--d-label); color: var(--text-muted); font-weight: 400; margin-top: 4px; }
+  .cover-brand { font-size: 40px; font-weight: 600; }
+  table.cmp.tight th, table.cmp.tight td { padding: 14px 24px; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1. Потребительские сегменты -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step"><span class="cover-brand brandmark" style="font-family:var(--font-sans)">gr<span class="ai">AI</span>ce</span> &nbsp;· бизнес-модель · блок 1 из 9</div>
+        <h2>Потребительские сегменты</h2>
+        <div class="q">Для кого мы создаём ценность? Для организаций, которым проверка соответствия <b>обязательна</b> и проверяется регулятором по фактам.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka">Деят.</div><div class="kr">Ресурсы</div><div class="vp">Ценность</div><div class="cr">Отнош.</div><div class="ch">Каналы</div><div class="cs on">Сегменты</div><div class="cost">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="seg">
+      <div class="card" style="border-color:var(--accent)">
+        <span class="tag accent">Основные</span>
+        <h3 class="mt-s" style="font-size:34px">Субъекты КИИ и операторы ГИС</h3>
+        <p>187-ФЗ, приказы ФСТЭК № 239, 227, 229, 235 и № 117. Данные инфраструктуры нельзя выпускать за периметр.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Дополнительные</span>
+        <h3 class="mt-s" style="font-size:34px">Операторы ПДн и платёжные компании</h3>
+        <p>152-ФЗ, ПП № 1119, приказ ФСТЭК № 21; PCI DSS. Подключаются следующими наборами стандартов.</p>
+      </div>
+    </div>
+    <table class="cmp tight mt-s">
+      <colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+      <thead><tr><th>Кто в организации</th><th>Что получает</th></tr></thead>
+      <tbody>
+        <tr><td>CISO / CTO — покупатель</td><td>Уровень соответствия по организации и дорожную карту работ подразделений</td></tr>
+        <tr><td>Специалист ИБ, аудитор, ИТ-администратор</td><td>Статус по каждому требованию, доказательную базу и список того, что исправить</td></tr>
+      </tbody>
+    </table>
+    <div class="grow"></div>
+    <p class="small muted">Масштаб: от 10 до 10 000 хостов на установку · одна организация на установку в MVP · объём рынка <span class="todo">уточнить</span></p>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 2. Ценностное предложение -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 2 из 9</div>
+        <h2>Ценностное предложение</h2>
+        <div class="q">Непрерывная автоматизированная проверка соответствия: <b>дни вместо месяцев</b>, по фактам, без передачи данных наружу.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka">Деят.</div><div class="kr">Ресурсы</div><div class="vp on">Ценность</div><div class="cr">Отнош.</div><div class="ch">Каналы</div><div class="cs">Сегменты</div><div class="cost">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="split grow" style="grid-template-columns: 700px 1fr">
+      <ul class="clean small" style="gap:28px">
+        <li><b>Статус по фактам</b> из уже развёрнутых сканеров, XDR/EDR и KSC — заказчик не меняет свой ландшафт</li>
+        <li><b>Документы читает локальная ИИ-модель</b>, решение принимает человек</li>
+        <li><b>Каждый статус объясним</b>: текст требования и доказательства в один клик</li>
+        <li><b>Цепочки атак</b> связывают нарушение с последствиями для бизнеса</li>
+        <li><b>Суверенитет данных</b>: работа в изолированной сети, без облака и телеметрии</li>
+      </ul>
+      <div class="shot" style="height:620px"><img src="shots/index-dark.png" alt="Обзор соответствия"></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 3. Каналы -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 3 из 9</div>
+        <h2>Каналы</h2>
+        <div class="q">Как мы доходим до заказчика и доставляем ценность? Через пилот, который работает с первого дня, и ПАК в контуре.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka">Деят.</div><div class="kr">Ресурсы</div><div class="vp">Ценность</div><div class="cr">Отнош.</div><div class="ch on">Каналы</div><div class="cs">Сегменты</div><div class="cost">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="funnel">
+      <div class="st"><div class="k">01</div><h3>Показ</h3><p>Демо на MacBook на импортированных демо-данных — без установки у заказчика</p></div>
+      <div class="st"><div class="k">02</div><h3>Пилот</h3><p>Выгрузки уже установленных средств заказчика; первая оценка за дни</p></div>
+      <div class="st"><div class="k">03</div><h3>Поставка</h3><p>ПАК в контуре: Mac Studio или сервер с GPU и 128 ГБ памяти</p></div>
+      <div class="st"><div class="k">04</div><h3>Расширение</h3><p>Новые наборы стандартов и хосты — файлом и лицензией, без обновления</p></div>
+    </div>
+    <div class="cols-2 mt-m">
+      <div class="card">
+        <h3 style="font-size:34px">Прямые продажи</h3>
+        <p>CISO субъектов КИИ и операторов ГИС; демо и пилот проводит команда продукта.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:34px">Интеграторы и консультанты <span class="hyp">гипотеза</span></h3>
+        <p>Те, кто сегодня делает аудиты вручную, получают инструмент, сокращающий проект с месяцев до дней.</p>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 4. Отношения с клиентами -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 4 из 9</div>
+        <h2>Отношения с клиентами</h2>
+        <div class="q">Долгосрочные: нормативная база меняется постоянно, и заказчик получает её обновления от нас.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka">Деят.</div><div class="kr">Ресурсы</div><div class="vp">Ценность</div><div class="cr on">Отнош.</div><div class="ch">Каналы</div><div class="cs">Сегменты</div><div class="cost">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="split grow" style="grid-template-columns: 1fr 820px">
+      <div class="col" style="gap:18px">
+        <div class="card" style="padding:24px 32px"><h3 style="font-size:30px; margin-bottom:8px">Обновления без интернета</h3><p>Наборы, лицензии и релизы поставляются подписанными файлами и проверяются в изолированном контуре.</p></div>
+        <div class="card" style="padding:24px 32px"><h3 style="font-size:30px; margin-bottom:8px">Ритм</h3><p>Патч или релиз каждый квартал; наборы обновляются независимо от релизов продукта.</p></div>
+        <div class="card" style="padding:24px 32px"><h3 style="font-size:30px; margin-bottom:8px">Доверие через проверяемость</h3><p>Неизменяемый журнал аудита и объяснимость статусов: аудитор проверяет основание сам.</p></div>
+        <p class="small muted">Модель поддержки и SLA <span class="todo">уточнить</span></p>
+      </div>
+      <div class="shot" style="height:600px"><img src="shots/audit-dark.png" alt="Журнал аудита"></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 5. Потоки доходов -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 5 из 9</div>
+        <h2>Потоки доходов</h2>
+        <div class="q">За что платит заказчик? За покрытие регуляторики и масштаб своей инфраструктуры.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka">Деят.</div><div class="kr">Ресурсы</div><div class="vp">Ценность</div><div class="cr">Отнош.</div><div class="ch">Каналы</div><div class="cs">Сегменты</div><div class="cost">Издержки</div><div class="rev on">Доходы</div></div>
+    </div>
+    <div class="rev-formula">
+      <div class="box">Лицензия<small>условия — по контракту</small></div>
+      <span class="op">=</span>
+      <div class="box accent">Наборы стандартов<small>КИИ · ГИС · ПДн · PCI DSS</small></div>
+      <span class="op">×</span>
+      <div class="box accent">Хосты<small>от 10 до 10 000</small></div>
+    </div>
+    <div class="cols-3 mt-m">
+      <div class="card"><span class="tag ok">MVP</span><h3 class="mt-s" style="font-size:34px">Лицензия</h3><p>Возможна бессрочная. Проверка доступна только по купленным наборам. Превышение хостов — баннер, а не остановка.</p></div>
+      <div class="card"><span class="tag ok">MVP</span><h3 class="mt-s" style="font-size:34px">Допродажа наборов</h3><p>Заказчик расширяет покрытие регуляторики, докупая наборы без обновления продукта.</p></div>
+      <div class="card"><span class="tag">после MVP</span><h3 class="mt-s" style="font-size:34px">Новые линии</h3><p>Отдельный продукт для сбора данных (агент, сенсоры); несколько организаций в установке — холдинги и поставщики услуг.</p></div>
+    </div>
+    <div class="grow"></div>
+    <p class="small muted">Цены набора и хоста, ПАК, поддержка, прогноз выручки <span class="todo">уточнить</span></p>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 6. Ключевые ресурсы -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 6 из 9</div>
+        <h2>Ключевые ресурсы</h2>
+        <div class="q">Что нельзя быстро скопировать? Нормативную базу, разобранную до правил проверки, и измеренное качество ИИ.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka">Деят.</div><div class="kr on">Ресурсы</div><div class="vp">Ценность</div><div class="cr">Отнош.</div><div class="ch">Каналы</div><div class="cs">Сегменты</div><div class="cost">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="split grow" style="grid-template-columns: 1fr 820px">
+      <ul class="clean small" style="gap:22px">
+        <li><b>Наборы стандартов</b> — каталог требований, правила AutoCheck и база знаний для ИИ в подписанном архиве. Ключевая ценность вендора и единица лицензирования</li>
+        <li><b>Эталонный набор для оценки ИИ</b>: модель и запросы выбираются по замерам, отдельно для демо и для ПАК</li>
+        <li><b>Единая модель активов и фактов</b> и разборщики форматов, проверенные на реальных выгрузках</li>
+        <li><b>Команда</b> с экспертизой в нормативке ФСТЭК и разработке по ГОСТ Р 56939-2024 <span class="todo">состав</span></li>
+      </ul>
+      <div class="shot" style="height:600px"><img src="shots/packs-dark.png" alt="Наборы стандартов"></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 7. Ключевые виды деятельности -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 7 из 9</div>
+        <h2>Ключевые виды деятельности</h2>
+        <div class="q">Что мы должны делать лучше всех? Превращать текст НПА в проверяемые правила и держать качество ИИ под контролем.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka on">Деят.</div><div class="kr">Ресурсы</div><div class="vp">Ценность</div><div class="cr">Отнош.</div><div class="ch">Каналы</div><div class="cs">Сегменты</div><div class="cost">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="cols-3">
+      <div class="card channel"><h3 style="font-size:34px">Редакционная работа</h3><p>Каталоги требований, правила AutoCheck, разметка текстов НПА. Первыми — КИИ и ГИС.</p></div>
+      <div class="card channel ai"><h3 style="font-size:34px">Качество ИИ</h3><p>Замеры на эталонном наборе; смена модели или запроса — только через повторную оценку.</p></div>
+      <div class="card channel manual"><h3 style="font-size:34px">Продукт и пилоты</h3><p>Разработка сквозными срезами по ГОСТ Р 56939-2024; поддержка форматов выгрузок от пилотов.</p></div>
+    </div>
+    <h3 class="mt-m" style="font-size:30px; color:var(--text-muted); font-weight:500">Где мы сейчас</h3>
+    <div class="timeline mt-s">
+      <div class="step done"><div class="dot"></div><div class="when">ноябрь 2026</div><div class="what">Интерфейс согласован на кликабельном прототипе</div></div>
+      <div class="step done"><div class="dot"></div><div class="when">ноябрь 2026</div><div class="what">Основа: вход, роли, журнал аудита, RU/EN</div></div>
+      <div class="step now"><div class="dot"></div><div class="when">сейчас</div><div class="what">Наборы и реестр; черновик набора КИИ (приказы № 239, 235)</div></div>
+      <div class="step"><div class="dot"></div><div class="when">декабрь 2026</div><div class="what">MVP</div></div>
+      <div class="step"><div class="dot"></div><div class="when">2027</div><div class="what">Релиз каждый квартал</div></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 8. Ключевые партнёры -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 8 из 9</div>
+        <h2>Ключевые партнёры</h2>
+        <div class="q">На кого мы опираемся? Мы не заменяем средства защиты — мы делаем их данные полезными для соответствия.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp on">Партнёры</div><div class="ka">Деят.</div><div class="kr">Ресурсы</div><div class="vp">Ценность</div><div class="cr">Отнош.</div><div class="ch">Каналы</div><div class="cs">Сегменты</div><div class="cost">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="cols-2" style="gap:32px">
+      <div class="card"><h3 style="font-size:34px">Вендоры средств сбора данных</h3><p>Сетевые сканеры, XDR/EDR, KSC: их выгрузки — источник фактов; после MVP — живые API-коннекторы.</p></div>
+      <div class="card"><h3 style="font-size:34px">Поставщики оборудования</h3><p>Mac Studio или машины с GeForce RTX / AMD Ryzen AI и 128 ГБ памяти — основа ПАК.</p></div>
+      <div class="card"><h3 style="font-size:34px">Источники данных об уязвимостях</h3><p>БДУ ФСТЭК, CVE/NVD — единственное необязательное исходящее соединение продукта.</p></div>
+      <div class="card"><h3 style="font-size:34px">Интеграторы и консультанты <span class="hyp">гипотеза</span></h3><p>Канал продаж и внедрения; открытые языковые модели (основной кандидат — семейство Qwen).</p></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+  <!-- 9. Структура издержек -->
+  <section class="slide">
+    <div class="bmc-head">
+      <div>
+        <div class="bmc-step">блок 9 из 9</div>
+        <h2>Структура издержек</h2>
+        <div class="q">Основные затраты — люди и контент. Облачной инфраструктуры и платы за внешний ИИ нет.</div>
+      </div>
+      <div class="bmc-mini"><div class="kp">Партнёры</div><div class="ka">Деят.</div><div class="kr">Ресурсы</div><div class="vp">Ценность</div><div class="cr">Отнош.</div><div class="ch">Каналы</div><div class="cs">Сегменты</div><div class="cost on">Издержки</div><div class="rev">Доходы</div></div>
+    </div>
+    <div class="cols-2" style="gap:56px">
+      <div class="col" style="gap:28px">
+        <table class="cmp">
+          <colgroup><col style="width:62%"><col style="width:38%"></colgroup>
+          <thead><tr><th>Статья</th><th>Объём</th></tr></thead>
+          <tbody>
+            <tr><td>Команда разработки продукта</td><td><span class="todo">уточнить</span></td></tr>
+            <tr><td>Редакционный контент наборов</td><td><span class="todo">уточнить</span></td></tr>
+            <tr><td>Оценка качества ИИ, оборудование демо и пилотов</td><td><span class="todo">уточнить</span></td></tr>
+            <tr><td>Продажи и пилоты</td><td><span class="todo">уточнить</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col" style="gap:28px">
+        <div class="card"><h3 style="font-size:34px" class="ok">Чего у нас нет</h3>
+          <p>Облака, телеметрии, платы за API языковых моделей — всё работает локально. Сертификация ФСТЭК не планируется: разработка по ГОСТ Р 56939-2024.</p></div>
+        <div class="todo-block">
+          <h3 style="color:var(--warning); font-size:34px">Запрос к инвестору</h3>
+          <p class="small" style="margin-top:12px">Сумма, доля, горизонт и распределение средств по статьям — уточнить</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Business Model Canvas</span><span class="num"></span></div>
+  </section>
+
+</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

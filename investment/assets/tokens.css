@@ -1,0 +1,77 @@
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  /* Type scale: 12 label/badge, 13 secondary, 14 body, 18 section, 24 page.
+   * Weights: 400 body, 500 labels/actions, 600 headings. Mono is reserved for
+   * identifiers and technical codes; everything else uses the sans family. */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.25;
+  --lh-body: 1.55;
+  --shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 8px 24px rgb(0 0 0 / 6%);
+}
+
+:root,
+:root[data-theme='light'] {
+  --bg: #f4f6f8;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eef1f5;
+  --text: #16202c;
+  --text-muted: #5b6b7c;
+  --border: #d5dde6;
+  --border-strong: #b9c5d2;
+  --accent: #1f6feb;
+  --accent-hover: #1a5fd0;
+  --accent-text: #ffffff;
+  --accent-soft: #e5efff;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --success: #127a4b;
+  --success-soft: #e3f6ec;
+  --warning: #8a5a00;
+  --warning-soft: #fff4d6;
+  --stale: #6d4fc4;
+  --stale-soft: #efe9fb;
+  --not-applicable: #94a3b8;
+  --focus: #1f6feb;
+  --overlay: rgb(16 24 34 / 45%);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f151c;
+  --bg-elevated: #171f28;
+  --bg-subtle: #1d2732;
+  --text: #e6edf5;
+  --text-muted: #9aa9b9;
+  --border: #2a3744;
+  --border-strong: #3b4a5a;
+  --accent: #4a8cff;
+  --accent-hover: #6ba0ff;
+  --accent-text: #06101d;
+  --accent-soft: #1b2b42;
+  --danger: #ff8f85;
+  --danger-soft: #3a1c1a;
+  --success: #6fdba6;
+  --success-soft: #14301f;
+  --warning: #f0c264;
+  --warning-soft: #33280f;
+  --stale: #b79ced;
+  --stale-soft: #2b2344;
+  --not-applicable: #64748b;
+  --focus: #6ba0ff;
+  --overlay: rgb(0 0 0 / 55%);
+}
