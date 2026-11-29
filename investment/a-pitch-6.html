@@ -6,11 +6,27 @@
 <title>grAIce — инвестиционная презентация · Вариант A (6 слайдов)</title>
 <link rel="stylesheet" href="assets/deck.css">
 <style>
-  .cover-grid { display: grid; grid-template-columns: 820px 1fr; gap: 72px; height: 100%; align-items: center; }
-  .cover-shot { margin-right: 0; }
+  .cover-grid { display: grid; grid-template-columns: 420px 1fr; gap: 40px; height: 100%; align-items: center; }
+  .cover-shot { margin-right: calc(-1 * var(--d-pad) + 24px); }
   .cover-shot img { height: auto; object-fit: contain; }
-  .cover h1 { font-size: 104px; }
-  .question { border-left: 4px solid var(--accent); padding-left: 32px; font-size: var(--d-lead); line-height: 1.35; color: var(--text); }
+  .cover h1 { font-size: 72px; }
+  .cover h2.sub { font-weight: 500; font-size: 28px; line-height: 1.3; }
+  .question { border-left: 4px solid var(--accent); padding-left: 20px; font-size: 22px; line-height: 1.4; color: var(--text); }
+  .cover .tag { font-size: 16px; }
+  .cover .kicker { font-size: 18px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .seg .card { padding: 26px 32px; }
+  .seg h3 { font-size: 32px; margin: 14px 0 8px; }
+  .seg p { font-size: 23px; }
+  .val { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .val .card { padding: 22px 28px; border-color: var(--accent); }
+  .val .v { font-size: 44px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--accent); }
+  .val h3 { font-size: 28px; margin: 10px 0 6px; }
+  .val p { font-size: 20px; line-height: 1.4; color: var(--text-muted); }
+  .vp-bottom { display: grid; grid-template-columns: 600px 1fr; gap: 32px; }
+  .vp-bottom .ch-list { justify-content: space-between; }
+  .wf-shot { height: 772px; width: 1679px; }
+  .wf-shot img { object-position: top left; }
   .pain .v { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
   .problem-cards .card { padding: 26px 32px; }
   .problem-cards .n { width: 44px; height: 44px; margin-bottom: 14px; font-size: 22px; }
@@ -30,21 +46,9 @@
   table.cmp.fines th { font-size: 17px; }
   table.cmp.fines td:not(:first-child) { white-space: nowrap; font-family: var(--font-sans); }
   .new { display: inline-block; margin-top: 6px; font-size: 16px; color: var(--warning); border: 1px dashed var(--warning); border-radius: 999px; padding: 0 10px; font-weight: 500; }
-  .ask { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .ask .card { padding: 26px 30px; }
-  .ask .tag { margin-bottom: 18px; }
-  .ask ul.clean { gap: 12px; }
-  .ask ul.clean li { font-size: 22px; line-height: 1.4; padding-left: 30px; }
-  .ask ul.clean li::before { width: 10px; height: 10px; top: 0.55em; }
-  .ask .sum { margin-top: 18px; font-size: 22px; color: var(--text-muted); }
-  .vs-row td.us-col, .vs-row th.us-col { background: var(--accent-soft); }
-  table.cmp td.us-col { color: var(--text); }
-  table.cmp td .yes { color: var(--success); font-weight: 600; }
-  table.cmp td .no { color: var(--text-muted); }
-  .ch-list .card { padding: 22px 28px !important; }
-  .ch-list h3 { font-size: 30px !important; margin-bottom: 4px !important; }
-  .ch-list p { font-size: 23px; }
-  table.cmp.tight th, table.cmp.tight td { padding: 14px 24px; }
+  .ch-list .card { padding: 14px 24px !important; }
+  .ch-list h3 { font-size: 26px !important; margin-bottom: 4px !important; }
+  .ch-list p { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -53,12 +57,11 @@
   <!-- 1. Обложка -->
   <section class="slide cover">
     <div class="cover-grid">
-      <div class="col" style="gap:40px">
-        <div class="kicker">Инвестиционная презентация · 2026</div>
+      <div class="col" style="gap:28px">
         <h1><span class="brandmark">gr<span class="ai">AI</span>ce</span></h1>
-        <h2 style="font-weight:500; font-size:56px">Непрерывная проверка соответствия требованиям регуляторов — по фактам, а не по анкетам</h2>
+        <h2 class="sub">Непрерывная проверка соответствия требованиям регуляторов — по фактам, а не по анкетам</h2>
         <p class="question">«Что сейчас нарушает требования — в&nbsp;инфраструктуре и&nbsp;в&nbsp;документах — и&nbsp;чем это грозит?»</p>
-        <div class="row" style="gap:16px; flex-wrap:wrap">
+        <div class="row" style="gap:12px; flex-wrap:wrap">
           <span class="tag accent plain">КИИ</span><span class="tag accent plain">ГИС</span>
           <span class="tag plain">Персональные данные</span><span class="tag plain">PCI DSS</span>
         </div>
@@ -68,7 +71,36 @@
     <div class="slide-foot"><span class="brand">grAIce</span><span class="num"></span></div>
   </section>
 
-  <!-- 2. Проблема -->
+  <!-- 2. Потребительские сегменты -->
+  <section class="slide">
+    <div class="kicker">Потребительские сегменты</div>
+    <h2 style="font-size:50px">Кому проверка <span class="accent">обязательна</span> и&nbsp;проверяется по&nbsp;фактам</h2>
+    <div class="stats compact mt-s">
+      <div class="stat"><div class="v accent">50&nbsp;000+</div><div class="l">компаний в РФ — субъекты КИИ</div></div>
+      <div class="stat"><div class="v ok">+25%<span class="y">2026</span></div><div class="l">рост за год числа организаций, завершивших категорирование</div></div>
+      <div class="stat"><div class="v">14<span class="y">2026</span></div><div class="l">сфер с типовыми объектами КИИ (№ 360-р) — круг субъектов растёт</div></div>
+      <div class="stat"><div class="v bad">1&nbsp;200+<span class="y">2025</span></div><div class="l">нарушений на 700 проверенных значимых объектах</div></div>
+    </div>
+    <div class="seg mt-m">
+      <div class="card" style="border-color:var(--accent)">
+        <span class="tag accent">Основные</span>
+        <h3>Субъекты КИИ и операторы ГИС</h3>
+        <p>187-ФЗ, приказы ФСТЭК № 239, 227, 229, 235 и № 117. Данные инфраструктуры нельзя выпускать за периметр.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Дополнительные</span>
+        <h3>Операторы ПДн и платёжные компании</h3>
+        <p>152-ФЗ, ПП № 1119, приказ ФСТЭК № 21; PCI DSS. Подключаются следующими наборами стандартов.</p>
+      </div>
+    </div>
+    <div class="grow"></div>
+    <p class="small muted" style="font-size:24px">Покупатель — CISO / CTO; пользователи — специалист ИБ, аудитор, ИТ-админ · рынок КИИ + ГИС — 12,8–27,4&nbsp;млрд&nbsp;₽ (оценка снизу)</p>
+    <p class="src" style="margin-top:8px">Число субъектов КИИ — <a href="https://www.tadviser.ru/index.php/Статья:Критическая_информационная_инфраструктура_России">TAdviser</a>; рост категорирования — ФСТЭК на АБИСС-2026 (<a href="https://cisoclub.ru/itogi-konferencii-abiss-2026-fstjek-fsb-bank-rossii-i-minjenergo-rasskazali-ob-izmenenijah-regulirovanija-v-sfere-ib">CISOCLUB</a>).
+      Проверки 2025 года — ФСТЭК на «Инфофоруме-2026» (<a href="https://d-russia.ru/kolichestvo-minimalno-zaschischyonnyh-subektov-kii-za-god-vyroslo-s-13-do-36.html">D-Russia</a>); сферы — распоряжение Правительства № 360-р от 26.02.2026.</p>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Потребительские сегменты</span><span class="num"></span></div>
+  </section>
+
+  <!-- 3. Проблема -->
   <section class="slide">
     <div class="kicker">Проблема</div>
     <h2 style="max-width:1600px; font-size:52px">Аудит соответствия занимает месяцы и&nbsp;устаревает к&nbsp;моменту сдачи</h2>
@@ -104,7 +136,7 @@
     <div class="slide-foot"><span class="brand">grAIce</span><span>Проблема</span><span class="num"></span></div>
   </section>
 
-  <!-- 2a. Почему сейчас: ответственность -->
+  <!-- 4. Почему сейчас: ответственность -->
   <section class="slide">
     <div class="kicker">Почему сейчас</div>
     <h2 style="font-size:52px">Ответственность стала личной: до&nbsp;6&nbsp;лет и&nbsp;до&nbsp;500&nbsp;тыс.&nbsp;₽</h2>
@@ -136,100 +168,48 @@
     </div>
     <p class="src mt-s">УК РФ ст. 274.1; 76-ФЗ и 77-ФЗ от 09.04.2026 (в силу 20.04.2026), КоАП ст. 13.12.1 и новая 13.12.2 — по
       <a href="https://cloud.vk.ru/blog/otvetstvennost-za-kii-bez-vzloma/">VK Cloud</a> и <a href="https://www.garant.ru/news/2052158/">Гаранту</a>; приговоры — исследование
-      <a href="https://rtmtech.ru/news/issledovanie-ugroz-inside/">RTM Group</a>; дела 2025 — <a href="https://www.rbc.ru/rbcfreenews/6979d82a9a79471784d0ad03">РБК</a>. Номера статей КоАП и суммы сверить с текстом законов.</p>
+      <a href="https://rtmtech.ru/news/issledovanie-ugroz-inside/">RTM Group</a>; дела 2025 — <a href="https://www.rbc.ru/rbcfreenews/6979d82a9a79471784d0ad03">РБК</a>.</p>
     <div class="slide-foot"><span class="brand">grAIce</span><span>Почему сейчас</span><span class="num"></span></div>
   </section>
 
-  <!-- 3. Решение -->
+  <!-- 5. Ценностное предложение -->
   <section class="slide">
-    <div class="split-wide grow">
-      <div class="col" style="gap:22px">
-        <div class="kicker" style="margin:0">Решение</div>
-        <h2 style="font-size:48px">Всегда актуальный статус по&nbsp;каждому требованию</h2>
-        <p class="muted" style="font-size:24px; line-height:1.45">Работаем поверх уже развёрнутых средств заказчика. Ничего не сканируем сами, ничего не отправляем наружу.</p>
-        <div class="col ch-list" style="gap:16px">
-          <div class="card channel" style="padding:28px 32px">
-            <h3 style="font-size:32px; margin-bottom:8px">AutoCheck</h3>
-            <p>Факты из сканеров, XDR/EDR, KSC → технические меры</p>
-          </div>
-          <div class="card channel ai" style="padding:28px 32px">
-            <h3 style="font-size:32px; margin-bottom:8px">AI-Check</h3>
-            <p>Локальная модель читает политики → организационные меры; решает человек</p>
-          </div>
-          <div class="card channel manual" style="padding:28px 32px">
-            <h3 style="font-size:32px; margin-bottom:8px">ManualCheck</h3>
-            <p>Оценка специалиста с обоснованием и сроком актуальности</p>
-          </div>
-        </div>
+    <div class="kicker">Ценностное предложение</div>
+    <h2 style="font-size:50px">Аудит за&nbsp;дни, простой интерфейс, понятная цена</h2>
+    <div class="val mt-s">
+      <div class="card">
+        <div class="v">Дни</div>
+        <h3>вместо месяцев</h3>
+        <p>Статус по каждому требованию собирается из уже купленных средств и обновляется сам, а не к дате сдачи</p>
       </div>
-      <div class="col" style="gap:0; height:100%">
-        <div class="shot" style="height:760px"><img src="shots/requirement-dark.png" alt="Карточка требования"></div>
-        <div class="shot-cap">Карточка требования: текст НПА с выделенными фрагментами и доказательства, из которых следует статус. Основание проверяется в один клик.</div>
+      <div class="card">
+        <div class="v">1 экран</div>
+        <h3>Простой интерфейс</h3>
+        <p>Уровень соответствия, динамика и где нарушения. Основание любого статуса — в один клик, без обучения</p>
+      </div>
+      <div class="card">
+        <div class="v">Лицензия</div>
+        <h3>Цена = наборы × хосты</h3>
+        <p>Платите за свой масштаб, возможна бессрочная. Без внедрения на месяцы — у SGRC-систем оно стоит от 2&nbsp;млн&nbsp;₽</p>
       </div>
     </div>
-    <div class="slide-foot"><span class="brand">grAIce</span><span>Решение</span><span class="num"></span></div>
+    <div class="vp-bottom mt-s grow">
+      <div class="col ch-list" style="gap:14px">
+        <div class="card channel"><h3>AutoCheck</h3><p>Факты из сканеров, XDR/EDR, KSC → технические меры</p></div>
+        <div class="card channel ai"><h3>AI-Check</h3><p>Локальная модель читает политики → организационные меры; решает человек</p></div>
+        <div class="card channel manual"><h3>ManualCheck</h3><p>Оценка специалиста с обоснованием и сроком актуальности</p></div>
+      </div>
+      <div class="shot fill"><img src="shots/requirement-dark.png" alt="Карточка требования"></div>
+    </div>
+    <p class="src" style="margin-top:18px">Работаем поверх развёрнутых средств заказчика: ничего не сканируем сами, ничего не отправляем наружу. Цена внедрения SGRC — <a href="https://securitymedia.org/analytics/obzor-produktov-ib-klassa-sgrc.html">обзор SGRC 2026</a>.</p>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Ценностное предложение</span><span class="num"></span></div>
   </section>
 
-  <!-- 4. Почему мы -->
+  <!-- 6. Пример: как продукт упрощает работу -->
   <section class="slide">
-    <div class="kicker">Почему мы выиграем</div>
-    <h2>Типичный подход — анкеты. Мы&nbsp;— факты</h2>
-    <table class="cmp tight mt-m">
-      <colgroup><col style="width:44%"><col style="width:28%"><col style="width:28%"></colgroup>
-      <thead><tr><th></th><th class="us-col" style="background:var(--accent-soft); color:var(--accent)">grAIce</th><th>Типичный GRC-подход</th></tr></thead>
-      <tbody>
-        <tr><td>Основание статуса</td><td class="us-col" style="background:var(--accent-soft)"><span class="yes">Факты</span> из уже купленных средств</td><td><span class="no">Анкеты и ручной ввод</span></td></tr>
-        <tr><td>Анализ документов</td><td style="background:var(--accent-soft)"><span class="yes">Локальная ИИ-модель</span>, цитаты, решение за человеком</td><td><span class="no">Вручную</span></td></tr>
-        <tr><td>Связь нарушения с бизнесом</td><td style="background:var(--accent-soft)"><span class="yes">Цепочки атак</span> на реальной инфраструктуре</td><td><span class="no">Реестр рисков без привязки к инфраструктуре</span></td></tr>
-        <tr><td>Нормативная база</td><td style="background:var(--accent-soft)"><span class="yes">Подписанные наборы</span>, подключаются без обновления продукта</td><td><span class="no">В релизах продукта</span></td></tr>
-        <tr><td>Данные</td><td style="background:var(--accent-soft)"><span class="yes">Не покидают контур</span>, работа в изолированной сети</td><td><span class="no">Зависит от поставки и ИИ-функций</span></td></tr>
-      </tbody>
-    </table>
-    <div class="grow"></div>
-    <p class="small muted">Основные конкуренты — Security Vision и R-Vision SGRC. Колонка справа — наша гипотеза о типичном подходе; проверить по продуктам конкурентов <span class="todo">уточнить</span></p>
-    <div class="slide-foot"><span class="brand">grAIce</span><span>Конкуренты</span><span class="num"></span></div>
-  </section>
-
-  <!-- 5. Модель и запрос -->
-  <section class="slide">
-    <div class="kicker">Модель и запрос</div>
-    <h2 style="font-size:54px">Нужны деньги на команду — и&nbsp;выход интегратора к&nbsp;клиентам</h2>
-    <p class="muted mt-s" style="font-size:24px">Модель: ПАК в контуре заказчика, лицензия = наборы стандартов × хосты, возможна бессрочная. Пилот — сразу на целевом ПАК.</p>
-    <div class="ask mt-m">
-      <div class="card">
-        <span class="tag accent">Деньги</span>
-        <ul class="clean small">
-          <li>Команда из 4 человек: 1 млн ₽ в месяц на сотрудника — <b>4 млн ₽/мес</b>, до первого пилота — 20 млн ₽</li>
-          <li>2–3 целевых ПАК для пилотов: NVIDIA, AMD или Intel, 128 ГБ</li>
-          <li>Юрлицо, права и товарный знак, запись в реестре российского ПО — без неё субъект КИИ не купит</li>
-        </ul>
-        <p class="sum">Итого с ПАК и реестром: <span class="todo">уточнить</span></p>
-      </div>
-      <div class="card">
-        <span class="tag ok">Вклад интегратора</span>
-        <ul class="clean small">
-          <li>Полигон — копия типичного субъекта КИИ: SIEM, KSC, NGFW, сканеры, XDR/EDR, AD, сегмент АСУ ТП</li>
-          <li>Лицензии вендоров и реальные выгрузки для проверки импорта</li>
-          <li>Лояльные клиенты для первых пилотов</li>
-          <li>Пресейл и отраслевые площадки</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="tag warn">Что получает партнёр</span>
-        <ul class="clean small">
-          <li>Долю в компании: <b>51% / 49%</b></li>
-          <li>Новую линию для своих клиентов из КИИ: продукт плюс услуги внедрения и категорирования</li>
-          <li>Маржу на поставке ПАК и сопровождении</li>
-          <li>Приоритетный партнёрский статус; остальные условия обсуждаются</li>
-        </ul>
-      </div>
-    </div>
-    <div class="timeline mt-m">
-      <div class="step now"><div class="dot"></div><div class="when">Транш 1 · декабрь 2026</div><div class="what">MVP, полигон развёрнут, качество ИИ измерено на целевом ПАК</div></div>
-      <div class="step"><div class="dot"></div><div class="when">Транш 2 · апрель 2027</div><div class="what">Первый пилот у клиента интегратора</div></div>
-      <div class="step"><div class="dot"></div><div class="when">Транш 3</div><div class="what">Запись в реестре ПО и первый платный контракт</div></div>
-    </div>
-    <div class="slide-foot"><span class="brand">grAIce</span><span>Модель и запрос</span><span class="num"></span></div>
+    <h2 style="font-size:50px">Пример: ИИ готовит правки политики, решает человек</h2>
+    <div class="shot wf-shot mt-s"><img src="images/workflow-example.png" alt="Как исправить политику: правки от ИИ"></div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>Как мы автоматизируем работу</span><span class="num"></span></div>
   </section>
 
 </div>
