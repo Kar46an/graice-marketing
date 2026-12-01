@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grAIce — инвестиционная презентация · Вариант A (5 слайдов)</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+  .cover-grid { display: grid; grid-template-columns: 420px 1fr; gap: 40px; height: 100%; align-items: center; }
+  .cover-shot { margin-right: calc(-1 * var(--d-pad) + 24px); }
+  .cover-shot img { height: auto; object-fit: contain; }
+  .cover-shot .donut-fix { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tag.more { background: transparent; border: 1px dashed var(--accent); color: var(--accent); }
+  .tag.more::before { display: none; }
+  .cover h1 { font-size: 72px; }
+  .cover h2.sub { font-weight: 500; font-size: 28px; line-height: 1.3; }
+  .question { border-left: 4px solid var(--accent); padding-left: 20px; font-size: 22px; line-height: 1.4; color: var(--text); }
+  .cover .tag { font-size: 16px; }
+  .cover .kicker { font-size: 18px; }
+  .answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .ans { padding: 20px 26px; display: flex; flex-direction: column; }
+  .ans.key { border-color: var(--accent); }
+  .ans .prob { font-size: 20px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+  .ans .prob .t { text-decoration: line-through; text-decoration-color: var(--text-muted); }
+  .ans .prob .n { width: 28px; height: 28px; font-size: 15px; margin: 0; display: inline-flex; text-decoration: none; }
+  .ans h3 { font-size: 32px; margin: 10px 0 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ans { position: relative; }
+  .ans .prob .tag { position: absolute; top: 18px; right: 20px; font-size: 15px; padding: 2px 10px; }
+  .ans .prob .tag::before { display: none; }
+  .ans p { font-size: 22px; line-height: 1.4; color: var(--text-muted); margin-bottom: 16px; }
+  .ans .crop { margin-top: auto; height: 350px; overflow: hidden; border-radius: 10px; border: 1px solid var(--border-strong); }
+  .ans .crop img { display: block; width: 175%; margin-left: -12.3%; }
+  .result .card { padding: 16px 26px; }
+  .result .v { font-size: 38px; font-weight: 600; line-height: 1.1; }
+  .result .l { font-size: 22px; line-height: 1.4; color: var(--text-muted); margin-top: 6px; }
+  .seg-top { display: grid; grid-template-columns: 480px 1fr; gap: 32px; }
+  .big-n { padding: 18px 32px; }
+  .big-n .v { font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+  .big-n .l { font-size: 24px; color: var(--text-muted); margin-top: 10px; }
+  .spheres { gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .spheres .tag { font-size: 18px; padding: 4px 12px; margin: 0; }
+  .spheres .tag::before { display: none; }
+  sup.fn { font-size: 0.38em; color: var(--accent); vertical-align: super; margin-left: 4px; font-weight: 500; letter-spacing: 0; }
+  .roles { display: grid; grid-template-columns: 560px 1fr; gap: 32px; }
+  .role-box { display: flex; align-items: center; gap: 20px; }
+  .rl { font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); min-width: 170px; }
+  .rv { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rv .tag { font-size: 20px; }
+  .market-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border-top: 1px solid var(--border); padding-top: 18px; }
+  .market { display: flex; flex-direction: column; gap: 6px; }
+  .market .calc { font-size: 21px; color: var(--text); }
+  .market .vs { font-size: 24px; color: var(--success); font-weight: 500; margin-left: 12px; }
+  .market .formula b { font-size: 44px; font-weight: 600; }
+  .market sup.fn { font-size: 14px; }
+  .fn-list { font-size: 16px; color: var(--text-muted); }
+  .fn-list sup { color: var(--accent); }
+  .fn-list a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .seg .card { padding: 20px 32px; }
+  .seg h3 { font-size: 30px; margin: 12px 0 6px; }
+  .seg p { font-size: 22px; }
+  .wf-shot { height: 700px; width: 1522px; }
+  .wf-cap { margin-top: 22px; font-size: 26px; color: var(--text-muted); }
+  .wf-cap .btn { display: inline-block; padding: 2px 14px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 500; font-size: 22px; }
+  .wf-shot img { object-position: top left; }
+  .pain .v { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .problem-cards .card { padding: 18px 26px; }
+  .problem-cards .n { width: 34px; height: 34px; margin: 0 12px 0 0; font-size: 18px; display: inline-flex; vertical-align: middle; }
+  .problem-cards h3 { font-size: 26px; margin-bottom: 8px; display: flex; align-items: center; }
+  .problem-cards p { font-size: 20px; line-height: 1.4; }
+  .liab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .liab > .card:last-child { grid-column: span 2; }
+  .liab .card { padding: 22px 28px; }
+  .liab .big { font-size: 56px; font-weight: 600; line-height: 1; margin: 14px 0 10px; letter-spacing: -0.02em; }
+  .liab p { font-size: 21px; line-height: 1.4; }
+  .liab p.note { margin-top: 12px; font-size: 19px; color: var(--text-muted); border-left: 3px solid var(--border-strong); padding-left: 14px; }
+  .liab-stats .stat { padding: 14px 28px; }
+  .liab-stats .stat .v { font-size: 48px !important; }
+  .tag sup.fn { font-size: 14px; }
+  .liab .card .tag + .big { margin-top: 10px; }
+  .liab-stats .stat .l { font-size: 20px; min-height: 0; margin-top: 8px; }
+  .liab-crim { border-color: var(--danger) !important; }
+  table.cmp.fines { margin-top: 12px; }
+  table.cmp.fines th, table.cmp.fines td { padding: 8px 14px; font-size: 20px; }
+  table.cmp.fines th { font-size: 17px; }
+  table.cmp.fines td:not(:first-child) { white-space: nowrap; font-family: var(--font-sans); }
+  .new { display: inline-block; margin-top: 0; margin-left: 6px; font-size: 16px; color: var(--warning); border: 1px dashed var(--warning); border-radius: 999px; padding: 0 10px; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1. Обложка -->
+  <section class="slide cover">
+    <div class="cover-grid">
+      <div class="col" style="gap:28px">
+        <h1><span class="brandmark">gr<span class="ai">AI</span>ce</span></h1>
+        <h2 class="sub">Непрерывная проверка соответствия требованиям регуляторов — по фактам, а не по анкетам</h2>
+        <p class="question">«Что сейчас нарушает требования — в&nbsp;инфраструктуре и&nbsp;в&nbsp;документах — и&nbsp;чем это грозит?»</p>
+        <div class="row" style="gap:12px; flex-wrap:wrap">
+          <span class="tag accent plain">КИИ</span><span class="tag accent plain">ГИС</span>
+          <span class="tag plain">ПДн</span><span class="tag plain">PCI DSS</span><span class="tag plain">ISO 27001</span><span class="tag plain">Внутренние НПА</span>
+          <span class="tag more">+ любой набор стандартов</span>
+        </div>
+      </div>
+      <div class="shot cover-shot"><img src="images/overview-charts.png" alt="Графики обзора соответствия"><svg class="donut-fix" viewBox="0 0 2538 1366" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2b2344"/><rect width="6" height="12" fill="#b79ced"/></pattern></defs><circle cx="1524" cy="356" r="141" fill="none" stroke="#171f28" stroke-width="62"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#6fdca6" stroke-width="52" stroke-dasharray="62.57 100" stroke-dashoffset="-0.25" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#f0c265" stroke-width="52" stroke-dasharray="7.45 100" stroke-dashoffset="-63.32" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#ff8f85" stroke-width="52" stroke-dasharray="5.75 100" stroke-dashoffset="-71.27" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="url(#hatch)" stroke-width="52" stroke-dasharray="3.19 100" stroke-dashoffset="-77.52" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#3b4a5a" stroke-width="52" stroke-dasharray="18.53 100" stroke-dashoffset="-81.22" transform="rotate(-90 1524 356)"/></svg></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span class="num"></span></div>
+  </section>
+
+  <!-- 2. Потребительские сегменты -->
+  <section class="slide seg-slide">
+    <div class="kicker">Потребительские сегменты</div>
+    <h2 style="font-size:42px">Компании в РФ с требованиями регуляторов информационной безопасности</h2>
+    <div class="seg-top mt-s">
+      <div class="card big-n">
+        <div class="v accent">&gt;&nbsp;50&nbsp;тыс.<sup class="fn">1</sup></div>
+        <div class="l">субъектов КИИ в России</div>
+      </div>
+      <div class="card big-n">
+        <div class="row" style="gap:28px; align-items:baseline"><div class="v">14<sup class="fn">2</sup></div><div class="l">сфер КИИ</div></div>
+        <div class="row spheres">
+          <span class="tag plain">Здравоохранение</span><span class="tag plain">Наука</span><span class="tag plain">Транспорт</span><span class="tag plain">Связь</span><span class="tag plain">Энергетика</span><span class="tag plain">ТЭК</span><span class="tag plain">Атомная энергия</span><span class="tag plain">Банки и финансы</span><span class="tag plain">Госрегистрация недвижимости</span><span class="tag plain">Оборонная промышленность</span><span class="tag plain">Ракетно-космическая</span><span class="tag plain">Горнодобывающая</span><span class="tag plain">Металлургическая</span><span class="tag plain">Химическая</span>
+        </div>
+      </div>
+    </div>
+    <div class="seg mt-s">
+      <div class="card" style="border-color:var(--accent)">
+        <span class="tag accent">Основные</span>
+        <h3>Субъекты КИИ и операторы ГИС</h3>
+        <p>Проверка обязательна: 187-ФЗ, приказы ФСТЭК № 239, 235 и № 117. Данные инфраструктуры нельзя выпускать за периметр.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Дополнительные</span>
+        <h3>Компании с другими требованиями по ИБ</h3>
+        <p>Проверить можно по любому стандарту: PCI DSS, 152-ФЗ (ПДн), ГОСТ Р 57580, ISO 27001 — в том числе по внутрикорпоративным НПА.</p>
+      </div>
+    </div>
+    <div class="roles mt-s">
+      <div class="role-box"><div class="rl">Покупатель</div><div class="rv"><span class="tag accent">CISO</span><span class="tag accent">CTO</span></div></div>
+      <div class="role-box"><div class="rl">Пользователи</div><div class="rv"><span class="tag plain">CISO</span><span class="tag plain">Специалист ИБ</span><span class="tag plain">Аудитор</span><span class="tag plain">ИТ-администратор</span></div></div>
+    </div>
+    <div class="market-row mt-s">
+      <div class="market">
+        <div class="rl">Объём рынка<sup class="fn">3</sup></div>
+        <div class="formula"><b class="accent">&gt;&nbsp;75&nbsp;млрд&nbsp;₽</b></div>
+        <div class="calc">= 50&nbsp;тыс. субъектов КИИ × 1,5&nbsp;млн&nbsp;₽ <span class="muted">(средняя сделка)</span></div>
+      </div>
+      <div class="market">
+        <div class="rl">Compliance Manager в год<sup class="fn">4,5</sup></div>
+        <div class="formula"><b>≈&nbsp;2,2&nbsp;млн&nbsp;₽</b></div>
+        <div class="calc"><span class="muted">(при зарплате 130&nbsp;тыс.&nbsp;₽ в месяц)</span></div>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span class="fn-list"><sup>1</sup>&nbsp;<a href="https://www.tadviser.ru/index.php/Статья:Критическая_информационная_инфраструктура_России">TAdviser</a> &nbsp; <sup>2</sup>&nbsp;187-ФЗ ст. 2; перечень типовых объектов — <a href="https://www.garant.ru/news/2012285/">распоряжение № 360-р</a> &nbsp; <sup>3</sup>&nbsp;<a href="market-sizing.md">наша оценка</a> &nbsp; <sup>4</sup>&nbsp;<a href="https://cisoclub.ru/skolko-na-samom-dele-zarabatyvajut-specialisty-po-ib-v-rossii/">CISOCLUB, 2026</a> &nbsp; <sup>5</sup>&nbsp;<a href="https://kontur.ru/articles/4261">взносы 2026</a></span><span class="num"></span></div>
+  </section>
+
+  <!-- 3. Проблема и почему сейчас -->
+  <section class="slide">
+    <div class="kicker">Проблема</div>
+    <h2 style="font-size:43px">Личная ответственность за&nbsp;сотни требований в&nbsp;непрозрачной инфраструктуре</h2>
+    <div class="cols-3 mt-s problem-cards">
+      <div class="card">
+        <h3><span class="n">1</span>Инфраструктурный разрыв</h3>
+        <p>Сканеры, XDR/EDR и KSC у заказчика уже стоят, но их данные не связаны с требованиями. Технические меры проверяют вручную — по анкетам.</p>
+      </div>
+      <div class="card">
+        <h3><span class="n">2</span>Документальный хаос</h3>
+        <p>Сопоставить внутренние политики с пунктами НПА — дни ручной работы и глубокое знание нормативной базы.</p>
+      </div>
+      <div class="card">
+        <h3><span class="n">3</span>Нет единой картины</h3>
+        <p>Что выполнено, что нет и что делать — специалист собирает из систем, таблиц и переписки.</p>
+      </div>
+    </div>
+    <div class="liab mt-s">
+      <div class="card liab-crim">
+        <span class="tag bad">Уголовная · ст. 274.1 УК РФ</span>
+        <div class="big bad">до 6 лет<sup class="fn">1</sup></div>
+        <p><b>ч. 3</b> — нарушение правил эксплуатации средств КИИ, если оно привело к уничтожению, блокированию, изменению или копированию информации. Хакер не нужен.</p>
+      </div>
+      <div class="card">
+        <span class="tag warn">Административная · КоАП<sup class="fn">2</sup></span>
+        <table class="cmp fines">
+          <colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup>
+          <thead><tr><th>Нарушение</th><th>Организация</th><th>Должностное лицо</th></tr></thead>
+          <tbody>
+            <tr><td>Эксплуатация объектов КИИ <span class="new">новое</span></td><td>100–500 тыс. ₽</td><td>10–50 тыс. ₽</td></tr>
+            <tr><td>Защита значимых объектов</td><td>50–100 тыс. ₽</td><td>10–50 тыс. ₽</td></tr>
+            <tr><td>Информирование об инцидентах</td><td>100–500 тыс. ₽</td><td>10–50 тыс. ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="stats compact liab-stats mt-s">
+      <div class="stat"><div class="v bad">64%<sup class="fn">3</sup><span class="y">2025</span></div><div class="l">значимых объектов КИИ ниже минимального уровня защиты</div></div>
+      <div class="stat"><div class="v warn">80%<sup class="fn">4</sup><span class="y">2025</span></div><div class="l">нарушений — типовые, проверяемые автоматически</div></div>
+      <div class="stat"><div class="v">400+<sup class="fn">5</sup><span class="y">2025</span></div><div class="l">административных дел по категорированию</div></div>
+      <div class="stat"><div class="v bad">289<sup class="fn">6</sup><span class="y">2018–2025</span></div><div class="l">приговоров по ст. 274.1, половина — против сотрудников</div></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span class="fn-list"><sup>1</sup>&nbsp;<a href="https://cloud.vk.ru/blog/otvetstvennost-za-kii-bez-vzloma/">УК РФ, 76-ФЗ — VK Cloud</a> &nbsp; <sup>2</sup>&nbsp;<a href="https://www.garant.ru/news/2052158/">77-ФЗ — Гарант</a> &nbsp; <sup>3</sup>&nbsp;<a href="https://d-russia.ru/kolichestvo-minimalno-zaschischyonnyh-subektov-kii-za-god-vyroslo-s-13-do-36.html">ФСТЭК — D-Russia</a> &nbsp; <sup>4</sup>&nbsp;<a href="https://www.cnews.ru/news/top/2026-01-29_fstek_otsenila_bezopasnost">ФСТЭК — CNews</a> &nbsp; <sup>5</sup>&nbsp;<a href="https://www.rbc.ru/rbcfreenews/6979d82a9a79471784d0ad03">ФСТЭК — РБК</a> &nbsp; <sup>6</sup>&nbsp;<a href="https://rtmtech.ru/news/issledovanie-ugroz-inside/">RTM Group</a></span><span class="num"></span></div>
+  </section>
+
+  <!-- 4. Ценностное предложение: наш ответ на проблемы слайда 3 -->
+  <section class="slide">
+    <div class="kicker">Ценностное предложение</div>
+    <h2 style="font-size:46px">Наш ответ: факты из&nbsp;систем заказчика, AI-помощник и&nbsp;один экран</h2>
+    <div class="answers mt-s">
+      <div class="card ans">
+        <div class="prob"><span class="n">1</span><span class="t">Инфраструктурный разрыв</span></div>
+        <h3>Автоматизация</h3>
+        <p>Статус и факты собираются из сканеров и средств ИБ, уже установленных у заказчика.</p>
+        <div class="crop"><img src="shots/infra-dark.png" alt="Обзор инфраструктуры" style="margin-top:-16.4%"></div>
+      </div>
+      <div class="card ans key">
+        <div class="prob"><span class="n">2</span><span class="t">Документальный хаос</span><span class="tag accent">ключевое</span></div>
+        <h3>Обученный AI-помощник</h3>
+        <p>Читает политики, сверяет с требованием, цитирует разделы и предлагает правки.</p>
+        <div class="crop"><img src="shots/proposal-gap-dark.png" alt="Разбор политики ИИ" style="margin-top:-20.8%"></div>
+      </div>
+      <div class="card ans key">
+        <div class="prob"><span class="n">3</span><span class="t">Нет единой картины</span><span class="tag accent">ключевое</span></div>
+        <h3>Простой интерфейс</h3>
+        <p>Один экран: уровень соответствия, нарушения и что сделать в первую очередь.</p>
+        <div class="crop"><img src="shots/index-dark.png" alt="Обзор соответствия" style="margin-top:-16.4%"></div>
+      </div>
+    </div>
+    <div class="answers result mt-s">
+      <div class="card"><div class="v accent">Анализ доказательств</div><div class="l">собранных в ручном режиме — там, где автоматизация невозможна</div></div>
+      <div class="card"><div class="v accent">Решает человек</div><div class="l">AI-помощник предлагает, ответственный специалист принимает решение</div></div>
+      <div class="card"><div class="v accent">Без обучения</div><div class="l">интерфейс понятен с первого входа</div></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span></span><span class="num"></span></div>
+  </section>
+
+  <!-- 5. Пример: как мы автоматизируем работу -->
+  <section class="slide">
+    <h2 style="font-size:50px">Пример: как мы автоматизируем работу</h2>
+    <div class="shot wf-shot mt-s"><img src="images/workflow-example.png" alt="Как исправить политику: правки от ИИ"></div>
+    <p class="wf-cap">Кнопка <span class="btn">Отправить владельцу документа</span> настраивается: письмо владельцу с деталями правок или передача в систему ЭДО.</p>
+    <div class="slide-foot"><span class="brand">grAIce</span><span></span><span class="num"></span></div>
+  </section>
+
+</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>
