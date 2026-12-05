@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grAIce — для технических команд (7 слайдов)</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+  /* shared */
+  .crop { overflow: hidden; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg-elevated); box-shadow: 0 20px 60px rgb(0 0 0 / 40%); }
+  .crop img { display: block; width: 116.8%; margin-left: -8.4%; }
+  .cap { font-size: 18px; color: var(--text-muted); margin-top: 10px; }
+  .pts { display: flex; flex-direction: column; gap: 14px; }
+  .pt { display: flex; gap: 16px; align-items: baseline; }
+  .pt .m { flex: none; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; transform: translateY(4px); }
+  .pt .m.no { background: var(--danger-soft); color: var(--danger); }
+  .pt .m.yes { background: var(--success-soft); color: var(--success); }
+  .pt .m.i { background: var(--accent-soft); color: var(--accent); }
+  .pt p { font-size: 23px; line-height: 1.4; color: var(--text); }
+  .pt p span { color: var(--text-muted); }
+  .mono { font-family: var(--font-mono); }
+
+  /* 1. cover — как в main-pitch-5 */
+  .cover-grid { display: grid; grid-template-columns: 420px 1fr; gap: 40px; height: 100%; align-items: center; }
+  .cover-shot { margin-right: calc(-1 * var(--d-pad) + 24px); }
+  .cover-shot img { height: auto; object-fit: contain; }
+  .cover-shot .donut-fix { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tag.more { background: transparent; border: 1px dashed var(--accent); color: var(--accent); }
+  .tag.more::before { display: none; }
+  .cover h1 { font-size: 72px; }
+  .cover h2.sub { font-weight: 500; font-size: 28px; line-height: 1.3; }
+  .question { border-left: 4px solid var(--accent); padding-left: 20px; font-size: 22px; line-height: 1.4; color: var(--text); }
+  .cover .tag { font-size: 16px; }
+  .cover .kicker { font-size: 18px; }
+
+  /* 2. perimeter diagram */
+  .perim { display: grid; grid-template-columns: 400px 200px 1fr; grid-template-rows: repeat(3, auto); row-gap: 20px; align-items: center; margin-top: 0; }
+  .perim .core { grid-column: 3; grid-row: 1 / 4; }
+  .lane-src .box { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 12px; padding: 18px 24px; font-size: 27px; }
+  .lane-src .box small { display: block; font-size: 19px; color: var(--text-muted); margin-top: 2px; }
+  .lane-src .box.manual { border-style: dashed; background: transparent; }
+  .arrow.manual { color: var(--text-muted); }
+  .arrow.manual .ln { background: repeating-linear-gradient(90deg, var(--text-muted) 0 8px, transparent 8px 14px); }
+  .arrow.manual .ln::after { border-left-color: var(--text-muted); }
+  .arrow { text-align: center; color: var(--accent); font-size: 19px; line-height: 1.35; padding: 0 14px; }
+  .arrow .ln { height: 3px; background: var(--accent); margin: 8px 6px; position: relative; }
+  .arrow .ln::after { content: ''; position: absolute; right: -2px; top: -7px; border: 8px solid transparent; border-left: 12px solid var(--accent); border-right: 0; }
+  .zone { border: 2px dashed var(--success); border-radius: 18px; padding: 36px 30px 28px; position: relative; margin-top: 30px; }
+  .zone .zl { position: absolute; top: -14px; left: 24px; background: var(--bg); padding: 0 10px; font-size: 19px; letter-spacing: .08em; text-transform: uppercase; color: var(--success); }
+  .pak { background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 14px; padding: 24px 26px; }
+  .pak .t { font-size: 32px; font-weight: 600; }
+  .pak .t small { display: block; font-weight: 400; font-size: 21px; color: var(--text-muted); margin-left: 8px; }
+  .pak .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .pak .mods div { border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px 16px; font-size: 20px; line-height: 1.35; color: var(--text-muted); }
+  .pak .mods b { display: block; font-size: 23px; color: var(--text); margin-bottom: 4px; }
+  .core .side { display: flex; gap: 14px; margin-top: 18px; }
+  .core .side div { flex: 1; font-size: 20px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+  .outside { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+  .outside .o { border-radius: 12px; padding: 20px 26px; font-size: 24px; line-height: 1.45; }
+  .outside .o.ok { border: 1px solid var(--success); background: var(--success-soft); color: var(--text); }
+  .outside .o.opt { border: 1px dashed var(--border-strong); color: var(--text-muted); }
+  .outside .o b { color: var(--text); }
+
+  /* 3. security grid */
+  .sec { display: grid; grid-template-columns: 1fr 760px; gap: 40px; margin-top: 24px; }
+  .sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-content: start; }
+  .sec-grid .card { padding: 18px 22px; }
+  .sec-grid h3 { font-size: 24px; margin-bottom: 6px; }
+  .sec-grid p { font-size: 19px; line-height: 1.4; }
+
+  /* 4. status */
+  .chain { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+  .chain .nd { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 20px; font-size: 22px; font-weight: 600; }
+  .chain .nd small { display: block; font-weight: 400; font-size: 16px; color: var(--text-muted); }
+  .chain .ar { color: var(--accent); font-size: 28px; }
+  .two { display: grid; grid-template-columns: 640px 1fr; gap: 40px; margin-top: 26px; }
+
+  /* 5. AI pipeline */
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 24px; }
+  .pipe .st { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px 16px; position: relative; }
+  .pipe .st.key { border-color: var(--accent); }
+  .pipe .st.hum { border-color: var(--success); }
+  .pipe .k { font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+  .pipe .st.hum .k { color: var(--success); }
+  .pipe h4 { font-size: 21px; margin: 4px 0 6px; font-weight: 600; }
+  .pipe p { font-size: 16px; line-height: 1.4; color: var(--text-muted); }
+
+  /* 6. quality */
+  .qual { display: grid; grid-template-columns: 1fr 820px; gap: 48px; margin-top: 40px; }
+  .qual .pts { gap: 26px; }
+  .qual .pt p { font-size: 27px; }
+  .rec { background: #0b1118; border: 1px solid var(--border-strong); border-radius: 14px; padding: 28px 32px; font-family: var(--font-mono); font-size: 22px; line-height: 1.6; color: var(--text-muted); white-space: pre; }
+  .rec .k { color: var(--accent); }
+  .rec .s { color: var(--success); }
+  .rec .c { color: var(--text-muted); opacity: .7; }
+  .honest { border: 1px dashed var(--warning); border-radius: 12px; padding: 18px 24px; font-size: 25px; color: var(--warning); margin-top: 22px; }
+
+  /* 7. pilot */
+  .pilot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
+  .pilot .card { padding: 32px 34px; min-height: 470px; }
+  .pilot .tag { margin-bottom: 16px; }
+  .pilot ul.clean { gap: 22px; }
+  .pilot ul.clean li { font-size: 28px; line-height: 1.4; }
+  .pilot .tag { font-size: 24px; }
+  .when { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 30px; font-size: 42px; font-weight: 600; }
+  .when span { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1. Обложка -->
+  <section class="slide cover">
+    <div class="cover-grid">
+      <div class="col" style="gap:28px">
+        <h1><span class="brandmark">gr<span class="ai">AI</span>ce</span></h1>
+        <h2 class="sub">Непрерывная проверка соответствия требованиям регуляторов — по фактам, а не по анкетам</h2>
+        <p class="question">«Что сейчас нарушает требования — в&nbsp;инфраструктуре и&nbsp;в&nbsp;документах — и&nbsp;чем это грозит?»</p>
+        <div class="row" style="gap:12px; flex-wrap:wrap">
+          <span class="tag accent plain">КИИ</span><span class="tag accent plain">ГИС</span>
+          <span class="tag plain">ПДн</span><span class="tag plain">PCI DSS</span><span class="tag plain">ISO 27001</span><span class="tag plain">Внутренние НПА</span>
+          <span class="tag more">+ любой набор стандартов</span>
+        </div>
+      </div>
+      <div class="shot cover-shot"><img src="images/overview-charts.png" alt="Графики обзора соответствия"><svg class="donut-fix" viewBox="0 0 2538 1366" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2b2344"/><rect width="6" height="12" fill="#b79ced"/></pattern></defs><circle cx="1524" cy="356" r="141" fill="none" stroke="#171f28" stroke-width="62"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#6fdca6" stroke-width="52" stroke-dasharray="62.57 100" stroke-dashoffset="-0.25" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#f0c265" stroke-width="52" stroke-dasharray="7.45 100" stroke-dashoffset="-63.32" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#ff8f85" stroke-width="52" stroke-dasharray="5.75 100" stroke-dashoffset="-71.27" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="url(#hatch)" stroke-width="52" stroke-dasharray="3.19 100" stroke-dashoffset="-77.52" transform="rotate(-90 1524 356)"/><circle cx="1524" cy="356" r="140" pathLength="100" fill="none" stroke="#3b4a5a" stroke-width="52" stroke-dasharray="18.53 100" stroke-dashoffset="-81.22" transform="rotate(-90 1524 356)"/></svg></div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span class="num"></span></div>
+  </section>
+
+  <!-- 2. Сбор данных: целевая схема -->
+  <section class="slide">
+    <div class="kicker">Сбор данных</div>
+    <h2 style="font-size:50px">Данные собираются автоматически — внутри вашего контура</h2>
+    <div class="zone">
+    <div class="zl">Ваш контур · изолированная сеть</div>
+    <div class="perim">
+      <div class="lane-src"><div class="box">Ваши системы<small>сканеры · XDR/EDR · KSC и подобные</small></div></div>
+      <div class="arrow">автоматически<div class="ln"></div>коннекторы к системам</div>
+      <div class="core">
+        <div class="pak">
+          <div class="t">ПАК grAIce<small>в вашей стойке · Linux · AMD, Intel или NVIDIA · 128 ГБ</small></div>
+          <div class="mods">
+            <div><b>Единая модель активов</b>факты из всех источников с источником и временем; дубли объединяются</div>
+            <div><b>Локальная модель ИИ</b>Ollama, семейство Qwen — работает на ПАК</div>
+            <div><b>Данные</b>PostgreSQL + pgvector, зашифрованное хранилище файлов</div>
+          </div>
+        </div>
+        <div class="side">
+          <div>Почта — через ваш SMTP, в письмах только ссылки</div>
+          <div>Обновления, наборы стандартов и лицензия — подписанными файлами</div>
+        </div>
+      </div>
+      <div class="lane-src"><div class="box">Наши агенты и сенсоры<small>где своих средств сбора нет: Linux, Windows, сеть</small></div></div>
+      <div class="arrow">исходящее соединение<div class="ln"></div>взаимный TLS</div>
+      <div class="lane-src"><div class="box manual">Отчёты ваших систем<small>CSV · JSON · XML · форматы вендоров</small></div></div>
+      <div class="arrow manual">без интеграции<div class="ln"></div>загрузка через веб-интерфейс</div>
+    </div>
+    </div>
+    <div class="outside">
+      <div class="o ok"><b>Без облачных ИИ и телеметрии.</b> Модель работает на ПАК, данные инфраструктуры и документы не покидают ваш контур.</div>
+      <div class="o opt"><b>Базы уязвимостей — БДУ ФСТЭК и NVD (NIST).</b> Ежедневное обновление точечными запросами можно включить или выключить для каждой базы; без интернета база загружается файлом.</div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>По архитектуре продукта</span><span class="num"></span></div>
+  </section>
+
+  <!-- 3. Безопасность продукта -->
+  <section class="slide">
+    <div class="kicker">Возражение 1 · «А сам продукт безопасен?»</div>
+    <h2 style="font-size:50px">Продукт защищён как объект, который он проверяет</h2>
+    <div class="sec">
+      <div class="sec-grid">
+        <div class="card"><h3>Шифрование при хранении</h3><p>Документы, вложения и выгрузки зашифрованы; главный ключ не хранится в БД.</p></div>
+        <div class="card"><h3>Минимальные привилегии</h3><p>Четыре роли; внешний аудитор — с ограничением по сроку и набору стандартов.</p></div>
+        <div class="card"><h3>Разделение обязанностей</h3><p>Запись согласует другой пользователь; самосогласование возможно только явно и попадает в журнал.</p></div>
+        <div class="card"><h3>Журнал аудита</h3><p>Все изменения, импорты, подтверждения и доступ. Только дописывание, защита от подделки, проверка целостности.</p></div>
+        <div class="card"><h3>Подписанная поставка</h3><p>Наборы стандартов, лицензии и обновления подписаны Ed25519 и ставятся файлами в изолированной сети.</p></div>
+        <div class="card"><h3>Безопасная разработка</h3><p>Разработка по ГОСТ Р 56939-2024.</p></div>
+      </div>
+      <div>
+        <div class="crop" style="height:640px"><img src="shots/audit-dark.png" alt="Журнал аудита" style="margin-top:-10.5%"></div>
+        <div class="cap">Журнал аудита: цепочка записей проверяется на целостность, самосогласование подсвечено</div>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>По архитектуре продукта</span><span class="num"></span></div>
+  </section>
+
+  <!-- 4. Почему верить статусу -->
+  <section class="slide">
+    <div class="kicker">Возражение 2 · «Почему мы сможем доверять результатам?»</div>
+    <h2 style="font-size:50px">Статус — это вывод из&nbsp;доказательств, а&nbsp;не&nbsp;мнение системы</h2>
+    <div class="chain">
+      <div class="nd">Факт<small>источник · время · срок актуальности</small></div><div class="ar">→</div>
+      <div class="nd">Доказательство<small>хранится вместе со статусом</small></div><div class="ar">→</div>
+      <div class="nd">Статус требования<small>по правилу вывода из набора</small></div><div class="ar">→</div>
+      <div class="nd">Объяснение<small>текст требования + доказательства</small></div>
+    </div>
+    <div class="two">
+      <div class="pts">
+        <div class="pt"><span class="m i">∅</span><p>Нет доказательств — статус <b>«Нет данных»</b>, <span>а не «соответствует».</span></p></div>
+        <div class="pt"><span class="m i">≠</span><p>Источники расходятся — <b>показываем расхождение</b>, <span>а не выбираем молча. Импорт не затирает данные других источников.</span></p></div>
+        <div class="pt"><span class="m i">!</span><p>Источник давно не обновлялся — <b>«Данные устарели»</b>, <span>доказательства теряют силу по сроку.</span></p></div>
+        <div class="pt"><span class="m i">≡</span><p>Исходный файл выгрузки <b>хранится</b> — <span>результат разбора можно перепроверить.</span></p></div>
+        <div class="pt"><span class="m i">✓</span><p>Задача по нарушению закрывается <b>только после перепроверки</b> <span>по новым данным.</span></p></div>
+      </div>
+      <div class="col" style="gap:18px">
+        <div class="crop" style="height:270px"><img src="shots/asset-dark.png" alt="Сервер srv-pay-db01: источники противоречат" style="margin-top:-29.3%"></div>
+        <div class="crop" style="height:240px"><img src="shots/requirement-dark.png" alt="Карточка требования ИАФ.1" style="margin-top:-51%"></div>
+        <div class="cap">Сверху: на srv-pay-db01 KSC и PT XDR расходятся. Снизу: объяснение статуса ИАФ.1.</div>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>По архитектуре продукта</span><span class="num"></span></div>
+  </section>
+
+  <!-- 5. Почему верить ИИ -->
+  <section class="slide">
+    <div class="kicker">Возражение 2 · «Почему верить ИИ?»</div>
+    <h2 style="font-size:50px">ИИ не&nbsp;угадывает: точный контекст, цитата, решение человека</h2>
+    <div class="pipe">
+      <div class="st"><div class="k">01</div><h4>Разбор документа</h4><p>DOCX, PDF, сканы через распознавание; фрагменты и векторы — на ПАК</p></div>
+      <div class="st"><div class="k">02</div><h4>Отбор кандидатов</h4><p>Для фрагмента — только похожие требования, без перебора «всё со всем»</p></div>
+      <div class="st key"><div class="k">03 · наша разметка</div><h4>Нормативный контекст</h4><p>К фрагментам текстов НПА вручную привязаны номера требований — модель получает точный контекст, а не похожий абзац</p></div>
+      <div class="st"><div class="k">04</div><h4>Ответ по схеме</h4><p>Локальная модель отвечает JSON: цитата из вашей политики, обоснование RU/EN, уверенность</p></div>
+      <div class="st hum"><div class="k">05 · человек</div><h4>Решение специалиста</h4><p>Статус меняется только после подтверждения; согласует другой пользователь</p></div>
+    </div>
+    <div class="crop mt-s" style="height:440px"><img src="shots/proposal-gap-dark.png" alt="Разбор политики ИИ по требованию АУД.4" style="margin-top:-14.2%"></div>
+    <div class="cap">Пример АУД.4: политика разрешает хранить журналы 30 дней, требование — не менее трёх месяцев; модель цитирует раздел 7.3 и показывает, чего в политике нет. Цепочки атак строит отдельная рассуждающая модель по графу ваших активов с угрозами БДУ ФСТЭК и MITRE ATT&amp;CK.</div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>По архитектуре продукта</span><span class="num"></span></div>
+  </section>
+
+  <!-- 6. Качество ИИ -->
+  <section class="slide">
+    <div class="kicker">Возражение 2 · «Как вы знаете, что ИИ прав?»</div>
+    <h2 style="font-size:50px">Качество ИИ измеряется, а&nbsp;каждый результат воспроизводим</h2>
+    <div class="qual">
+      <div class="pts">
+        <div class="pt"><span class="m i">1</span><p><b>Эталонный набор.</b> <span>Модели и запросы выбираются по замерам на версионируемом эталонном наборе, а не на глаз.</span></p></div>
+        <div class="pt"><span class="m i">2</span><p><b>ПАК и демо меряются отдельно</b> — <span>качество показа не выдаётся за качество ПАК.</span></p></div>
+        <div class="pt"><span class="m i">3</span><p><b>Смена модели или запроса — повторная оценка.</b> <span>Результаты разных моделей различимы.</span></p></div>
+        <div class="pt"><span class="m i">4</span><p><b>Обновился набор стандартов</b> — <span>затронутые выводы помечаются устаревшими и переанализируются.</span></p></div>
+        <div class="pt"><span class="m i">5</span><p><b>Неизменённый фрагмент повторно не анализируется</b> — <span>кэш по хешу: тот же вход, тот же результат.</span></p></div>
+      </div>
+      <div>
+        <div class="rec"><span class="c">// что хранится в каждом результате ИИ</span>
+<span class="k">requirement</span>    АУД.4
+<span class="k">verdict</span>        <span class="s">не соответствует</span>  <span class="c">// предложение</span>
+<span class="k">quote</span>          «…хранятся в течение 30 календарных
+               дней…» <span class="c">// раздел 7.3, п. 2</span>
+<span class="k">rationale</span>      RU + EN
+<span class="k">confidence</span>     высокая
+<span class="k">model</span>          &lt;модель&gt; @ &lt;хеш&gt;
+<span class="k">prompt</span>         версия запроса
+<span class="k">pack</span>           версия набора стандартов
+<span class="k">decision</span>       подтвердил специалист · время</div>
+        <div class="honest">Цифры точности на ПАК покажем на пилоте — на вашем эталоне, а не на нашем.</div>
+      </div>
+    </div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span>По архитектуре продукта</span><span class="num"></span></div>
+  </section>
+
+  <!-- 7. Пилот -->
+  <section class="slide">
+    <div class="kicker">Следующий шаг</div>
+    <h2 style="font-size:50px">Пилот на&nbsp;ПАК в&nbsp;вашем контуре</h2>
+    <div class="pilot">
+      <div class="card">
+        <span class="tag accent">Что даём мы</span>
+        <ul class="clean">
+          <li>ПАК с локальными моделями</li>
+          <li>Наборы стандартов КИИ и ГИС</li>
+          <li>Сопровождение нашего инженера</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag warn">Что нужно от вас</span>
+        <ul class="clean">
+          <li>Место в стойке без доступа в интернет</li>
+          <li>Выгрузки сканеров, XDR/EDR и KSC</li>
+          <li>Политики ИБ</li>
+          <li>Один объект оценки</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag ok">Что получаете</span>
+        <ul class="clean">
+          <li>Статусы требований с доказательствами</li>
+          <li>Разбор политик с предложенными правками</li>
+          <li>Задачи по устранению и дорожную карту</li>
+          <li>Журнал всего, что делала система</li>
+        </ul>
+      </div>
+    </div>
+    <div class="when">Пилот с сопровождением нашего инженера — <span>начиная с апреля 2027</span></div>
+    <div class="slide-foot"><span class="brand">grAIce</span><span></span><span class="num"></span></div>
+  </section>
+
+</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>
